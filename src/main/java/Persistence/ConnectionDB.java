@@ -4,7 +4,6 @@ import java.io.FileInputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.util.Properties;
-import javax.swing.JOptionPane;
 
 /**
  *
@@ -37,7 +36,7 @@ public class ConnectionDB {
                     props.getProperty("db.password"));
 
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "ERROR: "+e.toString());
+            System.err.println("ERROR: " + e);
         }
 
         return connect;
