@@ -8,7 +8,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import javax.swing.JOptionPane;
 
 /**
  *
@@ -86,7 +85,7 @@ public class ProductRepository {
             }
             
         }catch(Exception e){
-            JOptionPane.showMessageDialog(null, "ERROR: "+e.toString());
+            System.err.println("ERROR: " + e);
             return false;
         }
         
