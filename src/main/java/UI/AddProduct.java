@@ -47,16 +47,16 @@ public class AddProduct extends javax.swing.JPanel {
         try {
             Product p = new Product();
         
-            p.setGTIN(txtGTIN.getText().trim());
-            p.setName(txtName.getText().trim());
-            p.setPrice(Double.parseDouble(txtPrice.getText().trim()));
-            p.setStock(Integer.parseInt(txtStock.getText().trim()));
-            p.setStockMin(Integer.parseInt(txtStockMin.getText().trim()));
+            p.setCodeProduct(txtGTIN.getText().trim());
+            p.setNameProduct(txtName.getText().trim());
+            p.setPriceSaleProduct(Double.parseDouble(txtPrice.getText().trim()));
+            p.setStockProduct(Integer.parseInt(txtStock.getText().trim()));
+            p.setStockAlertProduct(Integer.parseInt(txtStockMin.getText().trim()));
             
             if (cmbCategory.getSelectedItem() == null) {
-                p.setCategory("");
+                p.setCategoryProduct("");
             } else {
-                p.setCategory(cmbCategory.getSelectedItem().toString());
+                p.setCategoryProduct(cmbCategory.getSelectedItem().toString());
             }
         
             String result = productservice.saveProduct(p);
