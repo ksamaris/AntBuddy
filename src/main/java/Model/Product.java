@@ -10,12 +10,12 @@ package Model;
  */
 public class Product {
     
-    private String GTIN;
-    private String Name;
-    private double price;
-    private String Category;
-    private int Stock;
-    private int StockMin;
+    private String CodeProduct;
+    private String NameProduct;
+    private double PriceSaleProduct;
+    private String CategoryProduct;
+    private int StockProduct;
+    private int StockAlertProduct;
     
 
     /**
@@ -24,67 +24,67 @@ public class Product {
     public Product() {
     }
 
-    public Product(String GTIN, String Name, double price, String Category, int Stock, int StockMin) {
-        this.GTIN = GTIN;
-        this.Name = Name;
-        this.price = price;
-        this.Category = Category;
-        this.Stock = Stock;
-        this.StockMin = StockMin;
+    public Product(String CodeProduct, String NameProduct, double PriceSaleProduct, String CategoryProduct, int StockProduct, int StockAlertProduct) {
+        this.CodeProduct = CodeProduct;
+        this.NameProduct = NameProduct;
+        this.PriceSaleProduct = PriceSaleProduct;
+        this.CategoryProduct = CategoryProduct;
+        this.StockProduct = StockProduct;
+        this.StockAlertProduct = StockAlertProduct;
     }
 
     // --- Getters and Setters --
 
-    public String getGTIN() {
-        return GTIN;
+    public String getCodeProduct() {
+        return CodeProduct;
     }
 
-    public void setGTIN(String GTIN) {
-        this.GTIN = GTIN;
+    public void setCodeProduct(String CodeProduct) {
+        this.CodeProduct = CodeProduct;
     }
 
-    public String getName() {
-        return Name;
+    public String getNameProduct() {
+        return NameProduct;
     }
 
-    public void setName(String Name) {
-        this.Name = Name;
+    public void setNameProduct(String NameProduct) {
+        this.NameProduct = NameProduct;
     }
 
-    public double getPrice() {
-        return price;
+    public double getPriceSaleProduct() {
+        return PriceSaleProduct;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void setPriceSaleProduct(double PriceSaleProduct) {
+        this.PriceSaleProduct = PriceSaleProduct;
     }
 
-    public String getCategory() {
-        return Category;
+    public String getCategoryProduct() {
+        return CategoryProduct;
     }
 
-    public void setCategory(String Category) {
-        this.Category = Category;
+    public void setCategoryProduct(String CategoryProduct) {
+        this.CategoryProduct = CategoryProduct;
     }
 
-    public int getStock() {
-        return Stock;
+    public int getStockProduct() {
+        return StockProduct;
     }
 
-    public void setStock(int Stock) {
-        this.Stock = Stock;
+    public void setStockProduct(int StockProduct) {
+        this.StockProduct = StockProduct;
     }
 
-    public int getStockMin() {
-        return StockMin;
+    public int getStockAlertProduct() {
+        return StockAlertProduct;
     }
 
-    public void setStockMin(int StockMin) {
-        this.StockMin = StockMin;
+    public void setStockAlertProduct(int StockAlertProduct) {
+        this.StockAlertProduct = StockAlertProduct;
     }
     
     public boolean isLowStock() {
-        return Stock <= StockMin;
+        return StockProduct <= StockAlertProduct;
     }
     
     /**
@@ -94,8 +94,8 @@ public class Product {
     * @return true if the product matches the search.
     */
     public boolean matches(String text){
-        return GTIN.toLowerCase().contains(text)
-                || Name.toLowerCase().contains(text)
-                || Category.toLowerCase().contains(text);
+        return CodeProduct.toLowerCase().contains(text)
+                || NameProduct.toLowerCase().contains(text)
+                || CategoryProduct.toLowerCase().contains(text);
     }
 }
