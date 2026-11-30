@@ -8,6 +8,8 @@ public class Category {
     
     private String CodeCategory;
     private String NameCategory;
+    private int StockCategory; 
+    private String DescriptionCategory;
 
     /**
      * Default constructor.
@@ -15,9 +17,11 @@ public class Category {
     public Category() {
     }
 
-    public Category(String CodeCategory, String NameCategory) {
+    public Category(String CodeCategory, String NameCategory, int StockCategory, String DescriptionCategory) {
         this.CodeCategory = CodeCategory;
         this.NameCategory = NameCategory;
+        this.StockCategory = StockCategory;
+        this.DescriptionCategory = DescriptionCategory;
     }
     
     // --- Getters and Setters --
@@ -36,6 +40,22 @@ public class Category {
 
     public void setNameCategory(String NameCategory) {
         this.NameCategory = NameCategory;
+    }
+
+    public int getStockCategory() {
+        return StockCategory;
+    }
+
+    public void setStockCategory(int StockCategory) {
+        this.StockCategory = StockCategory;
+    }
+
+    public String getDescriptionCategory() {
+        return DescriptionCategory;
+    }
+
+    public void setDescriptionCategory(String DescriptionCategory) {
+        this.DescriptionCategory = DescriptionCategory;
     }
     
     /**
