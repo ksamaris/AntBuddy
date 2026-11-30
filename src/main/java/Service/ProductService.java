@@ -28,19 +28,19 @@ public class ProductService {
      * @return  A message describing the result.
      */
     public String validateProduct(Product p){
-        if(p.getGTIN().trim().isEmpty() || p.getName().trim().isEmpty()){
+        if(p.getCodeProduct().trim().isEmpty() || p.getNameProduct().trim().isEmpty()){
             return "The GTIN and the product name are required";
         }
         
-        if(p.getPrice() <= 0){
+        if(p.getPriceSaleProduct()<= 0){
             return "The product's price must be greater than 0";
         }
         
-        if(p.getCategory().trim().isEmpty()){
+        if(p.getCategoryProduct().trim().isEmpty()){
             return "You must select a category";
         }
         
-        if(p.getStock()< 0 || p.getStockMin() < 0 ){
+        if(p.getStockProduct()< 0 || p.getStockAlertProduct()< 0 ){
             return "Stock levels cannot be negative";
         }
         

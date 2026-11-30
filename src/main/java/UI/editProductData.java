@@ -41,29 +41,29 @@ public class editProductData extends javax.swing.JPanel {
     }
     
     private void loadProductData(Product p){
-        txtEditGTIN.setText(p.getGTIN());
+        txtEditGTIN.setText(p.getCodeProduct());
         txtEditGTIN.setEditable(false);
-        txtEditName.setText(p.getName());
-        txtEditPrice.setText(String.valueOf(p.getPrice()));
-        cmbEditCategory.setSelectedItem(p.getCategory());
-        txtEditStock.setText(String.valueOf(p.getStock()));
-        txtEditStockMin.setText(String.valueOf(p.getStockMin()));
+        txtEditName.setText(p.getNameProduct());
+        txtEditPrice.setText(String.valueOf(p.getPriceSaleProduct()));
+        cmbEditCategory.setSelectedItem(p.getCategoryProduct());
+        txtEditStock.setText(String.valueOf(p.getStockProduct()));
+        txtEditStockMin.setText(String.valueOf(p.getStockAlertProduct()));
     }
     
     public void updateProductData(){
         try {
             Product p = new Product();
         
-            p.setGTIN(txtEditGTIN.getText().trim());
-            p.setName(txtEditName.getText().trim());
-            p.setPrice(Double.parseDouble(txtEditPrice.getText().trim()));
-            p.setStock(Integer.parseInt(txtEditStock.getText().trim()));
-            p.setStockMin(Integer.parseInt(txtEditStockMin.getText().trim()));
+            p.setCodeProduct(txtEditGTIN.getText().trim());
+            p.setNameProduct(txtEditName.getText().trim());
+            p.setPriceSaleProduct(Double.parseDouble(txtEditPrice.getText().trim()));
+            p.setStockProduct(Integer.parseInt(txtEditStock.getText().trim()));
+            p.setStockAlertProduct(Integer.parseInt(txtEditStockMin.getText().trim()));
             
             if (cmbEditCategory.getSelectedItem() == null) {
-                p.setCategory("");
+                p.setCategoryProduct("");
             } else {
-                p.setCategory(cmbEditCategory.getSelectedItem().toString());
+                p.setCategoryProduct(cmbEditCategory.getSelectedItem().toString());
             }
         
             String result = productservice.updateProduct(p);
