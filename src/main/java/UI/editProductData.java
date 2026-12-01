@@ -41,29 +41,29 @@ public class editProductData extends javax.swing.JPanel {
     }
     
     private void loadProductData(Product p){
-        txtEditGTIN.setText(p.getCodeProduct());
+        txtEditGTIN.setText(p.getProductID());
         txtEditGTIN.setEditable(false);
-        txtEditName.setText(p.getNameProduct());
-        txtEditPrice.setText(String.valueOf(p.getPriceSaleProduct()));
-        cmbEditCategory.setSelectedItem(p.getCategoryProduct());
-        txtEditStock.setText(String.valueOf(p.getStockProduct()));
-        txtEditStockMin.setText(String.valueOf(p.getStockAlertProduct()));
+        txtEditName.setText(p.getProductName());
+        txtEditPrice.setText(String.valueOf(p.getProductPriceSale()));
+        cmbEditCategory.setSelectedItem(p.getProductCategoryID());
+        txtEditStock.setText(String.valueOf(p.getProductStock()));
+        txtEditStockMin.setText(String.valueOf(p.getProductStockAlert()));
     }
     
     public void updateProductData(){
         try {
             Product p = new Product();
         
-            p.setCodeProduct(txtEditGTIN.getText().trim());
-            p.setNameProduct(txtEditName.getText().trim());
-            p.setPriceSaleProduct(Double.parseDouble(txtEditPrice.getText().trim()));
-            p.setStockProduct(Integer.parseInt(txtEditStock.getText().trim()));
-            p.setStockAlertProduct(Integer.parseInt(txtEditStockMin.getText().trim()));
+            p.setProductID(txtEditGTIN.getText().trim());
+            p.setProductName(txtEditName.getText().trim());
+            p.setProductPriceSale(Double.parseDouble(txtEditPrice.getText().trim()));
+            p.setProductStock(Integer.parseInt(txtEditStock.getText().trim()));
+            p.setProductStockAlert(Integer.parseInt(txtEditStockMin.getText().trim()));
             
             if (cmbEditCategory.getSelectedItem() == null) {
-                p.setCategoryProduct("");
+                p.setProductCategoryID("");
             } else {
-                p.setCategoryProduct(cmbEditCategory.getSelectedItem().toString());
+                p.setProductCategoryID(cmbEditCategory.getSelectedItem().toString());
             }
         
             String result = productservice.updateProduct(p);
