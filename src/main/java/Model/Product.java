@@ -11,26 +11,33 @@ package Model;
 public class Product {
     
     private String CodeProduct;
-    private String NameProduct;
-    private double PriceSaleProduct;
     private String CategoryProduct;
+    private String ProductBarcode;
+    private String NameProduct;
     private int StockProduct;
     private int StockAlertProduct;
+    private String ProductDescription;
+    private String ImageDirectionProduct;
+    private double ProductPriceCost;
+    private double PriceSaleProduct;
     
-
     /**
      * Default constructor.
      */
     public Product() {
     }
 
-    public Product(String CodeProduct, String NameProduct, double PriceSaleProduct, String CategoryProduct, int StockProduct, int StockAlertProduct) {
+    public Product(String CodeProduct, String CategoryProduct, String ProductBarcode, String NameProduct, int StockProduct, int StockAlertProduct, String ProductDescription, String ImageDirectionProduct, double ProductPriceCost, double PriceSaleProduct) {
         this.CodeProduct = CodeProduct;
-        this.NameProduct = NameProduct;
-        this.PriceSaleProduct = PriceSaleProduct;
         this.CategoryProduct = CategoryProduct;
+        this.ProductBarcode = ProductBarcode;
+        this.NameProduct = NameProduct;
         this.StockProduct = StockProduct;
         this.StockAlertProduct = StockAlertProduct;
+        this.ProductDescription = ProductDescription;
+        this.ImageDirectionProduct = ImageDirectionProduct;
+        this.ProductPriceCost = ProductPriceCost;
+        this.PriceSaleProduct = PriceSaleProduct;
     }
 
     // --- Getters and Setters --
@@ -43,28 +50,28 @@ public class Product {
         this.CodeProduct = CodeProduct;
     }
 
-    public String getNameProduct() {
-        return NameProduct;
-    }
-
-    public void setNameProduct(String NameProduct) {
-        this.NameProduct = NameProduct;
-    }
-
-    public double getPriceSaleProduct() {
-        return PriceSaleProduct;
-    }
-
-    public void setPriceSaleProduct(double PriceSaleProduct) {
-        this.PriceSaleProduct = PriceSaleProduct;
-    }
-
     public String getCategoryProduct() {
         return CategoryProduct;
     }
 
     public void setCategoryProduct(String CategoryProduct) {
         this.CategoryProduct = CategoryProduct;
+    }
+
+    public String getProductBarcode() {
+        return ProductBarcode;
+    }
+
+    public void setProductBarcode(String ProductBarcode) {
+        this.ProductBarcode = ProductBarcode;
+    }
+
+    public String getNameProduct() {
+        return NameProduct;
+    }
+
+    public void setNameProduct(String NameProduct) {
+        this.NameProduct = NameProduct;
     }
 
     public int getStockProduct() {
@@ -82,11 +89,39 @@ public class Product {
     public void setStockAlertProduct(int StockAlertProduct) {
         this.StockAlertProduct = StockAlertProduct;
     }
-    
-    public boolean isLowStock() {
-        return StockProduct <= StockAlertProduct;
+
+    public String getProductDescription() {
+        return ProductDescription;
     }
-    
+
+    public void setProductDescription(String ProductDescription) {
+        this.ProductDescription = ProductDescription;
+    }
+
+    public String getImageDirectionProduct() {
+        return ImageDirectionProduct;
+    }
+
+    public void setImageDirectionProduct(String ImageDirectionProduct) {
+        this.ImageDirectionProduct = ImageDirectionProduct;
+    }
+
+    public double getProductPriceCost() {
+        return ProductPriceCost;
+    }
+
+    public void setProductPriceCost(double ProductPriceCost) {
+        this.ProductPriceCost = ProductPriceCost;
+    }
+
+    public double getPriceSaleProduct() {
+        return PriceSaleProduct;
+    }
+
+    public void setPriceSaleProduct(double PriceSaleProduct) {
+        this.PriceSaleProduct = PriceSaleProduct;
+    }
+
     /**
     * Checks if the product's GTIN, name or category contains the searched text.
     *
