@@ -36,12 +36,12 @@ public class ProductRepository {
                 
                 Product product = new Product();
                 
-                product.setCodeProduct(rs.getString(1));
-                product.setNameProduct(rs.getString(2));
-                product.setPriceSaleProduct(rs.getDouble(3));
-                product.setCategoryProduct(rs.getString(4));
-                product.setStockProduct(rs.getInt(5));
-                product.setStockAlertProduct(rs.getInt(6));
+                product.setProductID(rs.getString(1));
+                product.setProductName(rs.getString(2));
+                product.setProductPriceSale(rs.getDouble(3));
+                product.setProductCategoryID(rs.getString(4));
+                product.setProductStock(rs.getInt(5));
+                product.setProductStockAlert(rs.getInt(6));
                 
                 productslist.add(product);
             }
@@ -70,12 +70,12 @@ public class ProductRepository {
                + "VALUES (?, ?, ?, ?, ?, ?)";
             
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, p.getCodeProduct());
-            ps.setString(2, p.getNameProduct());
-            ps.setDouble(3, p.getPriceSaleProduct());
-            ps.setString(4, p.getCategoryProduct());
-            ps.setInt(5, p.getStockProduct());
-            ps.setInt(6, p.getStockAlertProduct());
+            ps.setString(1, p.getProductID());
+            ps.setString(2, p.getProductName());
+            ps.setDouble(3, p.getProductPriceSale());
+            ps.setString(4, p.getProductCategoryID());
+            ps.setInt(5, p.getProductStock());
+            ps.setInt(6, p.getProductStockAlert());
             
             if (ps.executeUpdate() > 0) {
             saved = true;
@@ -103,12 +103,12 @@ public class ProductRepository {
                    + "stock = ?, stock_minimum = ? WHERE gtin = ?";
             
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, p.getNameProduct());
-            ps.setDouble(2, p.getPriceSaleProduct());
-            ps.setString(3, p.getCategoryProduct());
-            ps.setInt(4, p.getStockProduct());
-            ps.setInt(5, p.getStockAlertProduct());
-            ps.setString(6, p.getCodeProduct());
+            ps.setString(1, p.getProductName());
+            ps.setDouble(2, p.getProductPriceSale());
+            ps.setString(3, p.getProductCategoryID());
+            ps.setInt(4, p.getProductStock());
+            ps.setInt(5, p.getProductStockAlert());
+            ps.setString(6, p.getProductID());
             
             if (ps.executeUpdate() > 0) {
             updated = true;

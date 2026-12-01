@@ -53,12 +53,12 @@ public class InventaryUI extends javax.swing.JPanel {
                 }
                 
                 Object[] row = {
-                    p.getCodeProduct(),
-                    p.getNameProduct(),
-                    p.getPriceSaleProduct(),
-                    p.getCategoryProduct(),
-                    p.getStockProduct(),
-                    p.getStockAlertProduct()
+                    p.getProductID(),
+                    p.getProductName(),
+                    p.getProductPriceSale(),
+                    p.getProductCategoryID(),
+                    p.getProductStock(),
+                    p.getProductStockAlert()
                 };
                 modeltable.addRow(row);
             }
@@ -85,12 +85,12 @@ public class InventaryUI extends javax.swing.JPanel {
         
         try {
             Product p = new Product();
-            p.setCodeProduct(tableProducts.getValueAt(row, 0).toString());
-            p.setNameProduct(tableProducts.getValueAt(row, 1).toString());
-            p.setPriceSaleProduct(Double.parseDouble(tableProducts.getValueAt(row, 2).toString()));
-            p.setCategoryProduct(tableProducts.getValueAt(row, 3).toString());
-            p.setStockProduct(Integer.parseInt(tableProducts.getValueAt(row, 4).toString()));
-            p.setStockAlertProduct(Integer.parseInt(tableProducts.getValueAt(row, 5).toString()));
+            p.setProductID(tableProducts.getValueAt(row, 0).toString());
+            p.setProductName(tableProducts.getValueAt(row, 1).toString());
+            p.setProductPriceSale(Double.parseDouble(tableProducts.getValueAt(row, 2).toString()));
+            p.setProductCategoryID(tableProducts.getValueAt(row, 3).toString());
+            p.setProductStock(Integer.parseInt(tableProducts.getValueAt(row, 4).toString()));
+            p.setProductStockAlert(Integer.parseInt(tableProducts.getValueAt(row, 5).toString()));
             
             return p;
         } catch (NumberFormatException e) {
@@ -135,7 +135,7 @@ public class InventaryUI extends javax.swing.JPanel {
     private boolean confirmDeletion(Product p){
         int option = JOptionPane.showConfirmDialog(
                 this,
-                "Do you want to delete the product " + p.getNameProduct()+ "?",
+                "Do you want to delete the product " + p.getProductName()+ "?",
                 "Confirm deletion",
                 JOptionPane.YES_NO_OPTION);
     
@@ -148,7 +148,7 @@ public class InventaryUI extends javax.swing.JPanel {
     * @param p the product to delete.
     */
     private void deleteProductData(Product p){
-        String result = productservice.deleteProduct(p.getCodeProduct());
+        String result = productservice.deleteProduct(p.getProductID());
         Notification.show(result);
     }
     

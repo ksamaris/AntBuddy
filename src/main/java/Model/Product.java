@@ -10,16 +10,16 @@ package Model;
  */
 public class Product {
     
-    private String CodeProduct;
-    private String CategoryProduct;
+    private String ProductID;
+    private String ProductCategoryID;
     private String ProductBarcode;
-    private String NameProduct;
-    private int StockProduct;
-    private int StockAlertProduct;
+    private String ProductName;
+    private int ProductStock;
+    private int ProductStockAlert;
     private String ProductDescription;
-    private String ImageDirectionProduct;
+    private String ProductImageDirection;
     private double ProductPriceCost;
-    private double PriceSaleProduct;
+    private double ProductPriceSale;
     
     /**
      * Default constructor.
@@ -27,35 +27,35 @@ public class Product {
     public Product() {
     }
 
-    public Product(String CodeProduct, String CategoryProduct, String ProductBarcode, String NameProduct, int StockProduct, int StockAlertProduct, String ProductDescription, String ImageDirectionProduct, double ProductPriceCost, double PriceSaleProduct) {
-        this.CodeProduct = CodeProduct;
-        this.CategoryProduct = CategoryProduct;
+    public Product(String ProductID, String ProductCategoryID, String ProductBarcode, String ProductName, int ProductStock, int ProductStockAlert, String ProductDescription, String ProductImageDirection, double ProductPriceCost, double ProductPriceSale) {
+        this.ProductID = ProductID;
+        this.ProductCategoryID = ProductCategoryID;
         this.ProductBarcode = ProductBarcode;
-        this.NameProduct = NameProduct;
-        this.StockProduct = StockProduct;
-        this.StockAlertProduct = StockAlertProduct;
+        this.ProductName = ProductName;
+        this.ProductStock = ProductStock;
+        this.ProductStockAlert = ProductStockAlert;
         this.ProductDescription = ProductDescription;
-        this.ImageDirectionProduct = ImageDirectionProduct;
+        this.ProductImageDirection = ProductImageDirection;
         this.ProductPriceCost = ProductPriceCost;
-        this.PriceSaleProduct = PriceSaleProduct;
+        this.ProductPriceSale = ProductPriceSale;
     }
-
+    
     // --- Getters and Setters --
 
-    public String getCodeProduct() {
-        return CodeProduct;
+    public String getProductID() {
+        return ProductID;
     }
 
-    public void setCodeProduct(String CodeProduct) {
-        this.CodeProduct = CodeProduct;
+    public void setProductID(String ProductID) {
+        this.ProductID = ProductID;
     }
 
-    public String getCategoryProduct() {
-        return CategoryProduct;
+    public String getProductCategoryID() {
+        return ProductCategoryID;
     }
 
-    public void setCategoryProduct(String CategoryProduct) {
-        this.CategoryProduct = CategoryProduct;
+    public void setProductCategoryID(String ProductCategoryID) {
+        this.ProductCategoryID = ProductCategoryID;
     }
 
     public String getProductBarcode() {
@@ -66,28 +66,28 @@ public class Product {
         this.ProductBarcode = ProductBarcode;
     }
 
-    public String getNameProduct() {
-        return NameProduct;
+    public String getProductName() {
+        return ProductName;
     }
 
-    public void setNameProduct(String NameProduct) {
-        this.NameProduct = NameProduct;
+    public void setProductName(String ProductName) {
+        this.ProductName = ProductName;
     }
 
-    public int getStockProduct() {
-        return StockProduct;
+    public int getProductStock() {
+        return ProductStock;
     }
 
-    public void setStockProduct(int StockProduct) {
-        this.StockProduct = StockProduct;
+    public void setProductStock(int ProductStock) {
+        this.ProductStock = ProductStock;
     }
 
-    public int getStockAlertProduct() {
-        return StockAlertProduct;
+    public int getProductStockAlert() {
+        return ProductStockAlert;
     }
 
-    public void setStockAlertProduct(int StockAlertProduct) {
-        this.StockAlertProduct = StockAlertProduct;
+    public void setProductStockAlert(int ProductStockAlert) {
+        this.ProductStockAlert = ProductStockAlert;
     }
 
     public String getProductDescription() {
@@ -98,12 +98,12 @@ public class Product {
         this.ProductDescription = ProductDescription;
     }
 
-    public String getImageDirectionProduct() {
-        return ImageDirectionProduct;
+    public String getProductImageDirection() {
+        return ProductImageDirection;
     }
 
-    public void setImageDirectionProduct(String ImageDirectionProduct) {
-        this.ImageDirectionProduct = ImageDirectionProduct;
+    public void setProductImageDirection(String ProductImageDirection) {
+        this.ProductImageDirection = ProductImageDirection;
     }
 
     public double getProductPriceCost() {
@@ -114,23 +114,23 @@ public class Product {
         this.ProductPriceCost = ProductPriceCost;
     }
 
-    public double getPriceSaleProduct() {
-        return PriceSaleProduct;
+    public double getProductPriceSale() {
+        return ProductPriceSale;
     }
 
-    public void setPriceSaleProduct(double PriceSaleProduct) {
-        this.PriceSaleProduct = PriceSaleProduct;
+    public void setProductPriceSale(double ProductPriceSale) {
+        this.ProductPriceSale = ProductPriceSale;
     }
-
+    
     /**
-    * Checks if the product's GTIN, name or category contains the searched text.
-    *
-    * @param text the searched text, in lowercase. If it is empty, the product always matches.
-    * @return true if the product matches the search.
-    */
-    public boolean matches(String text){
-        return CodeProduct.toLowerCase().contains(text)
-                || NameProduct.toLowerCase().contains(text)
-                || CategoryProduct.toLowerCase().contains(text);
+     * Checks if the product's GTIN, name or category contains the searched text.
+     *
+     * @param text the searched text, in lowercase. If it is empty, the product always matches.
+     * @return true if the product matches the search.
+     */
+    public boolean matches(String text) {
+        return ProductID.toLowerCase().contains(text)
+                || ProductName.toLowerCase().contains(text)
+                || ProductCategoryID.toLowerCase().contains(text);
     }
 }

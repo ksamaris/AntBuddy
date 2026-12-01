@@ -61,24 +61,24 @@ public class ProductCardController {
     }
     
     public void setProduct(Product product) {
-        lblNameProduct.setText(product.getNameProduct());
-        lblCategoryProduct.setText(product.getCategoryProduct());
-        lblPriceProduct.setText(String.format("$ %,.2f", product.getPriceSaleProduct()));
+        lblNameProduct.setText(product.getProductName());
+        lblCategoryProduct.setText(product.getProductCategoryID());
+        lblPriceProduct.setText(String.format("$ %,.2f", product.getProductPriceSale()));
         showStock(product);
     }
     
     private void showStock(Product product) {
-        double reference = Math.max(product.getStockAlertProduct()* 2.0, 1);
-        double progress = Math.min(product.getStockProduct()/ reference, 1.0);
+        double reference = Math.max(product.getProductStockAlert()* 2.0, 1);
+        double progress = Math.min(product.getProductStock()/ reference, 1.0);
         pbProductStockQuantity.setProgress(progress);
         pbProductStockQuantity.setStyle("-fx-accent: " + stockColor(product) + ";");
     }
     
     private String stockColor(Product product) {
-        if (product.getStockProduct()<= product.getStockAlertProduct()) {
+        if (product.getProductStock()<= product.getProductStockAlert()) {
             return COLOR_CRITICAL;
         }
-        if (product.getStockProduct()<= product.getStockAlertProduct()* ALERT_MARGIN) {
+        if (product.getProductStock()<= product.getProductStockAlert()* ALERT_MARGIN) {
             return COLOR_ALERT;
         }
         return COLOR_OK;
