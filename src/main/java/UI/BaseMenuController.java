@@ -15,6 +15,7 @@ import java.util.List;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 
 public class BaseMenuController {
 
@@ -107,6 +108,25 @@ public class BaseMenuController {
         } catch (IOException e) {
             showView(new Label("No se pudo cargar la pantalla: " + path));
             e.printStackTrace();
+        }
+    }
+        
+    public void navigateTo(String fxmlPath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource(fxmlPath)
+            );
+
+            Parent view = loader.load();
+
+            contentArea.getChildren().setAll(view);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+
+            contentArea.getChildren().setAll(
+                new Label("Error al cargar la pantalla")
+            );
         }
     }
 }
