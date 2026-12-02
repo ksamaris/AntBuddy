@@ -1,5 +1,6 @@
 package UI;
 
+import Model.Category;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -29,5 +30,10 @@ public class CategoryCardController {
         assert imgCategory != null : "fx:id=\"imgCategory\" was not injected: check your FXML file 'CategoryCard.fxml'.";
         assert lblStockCategory != null : "fx:id=\"lblStockCategory\" was not injected: check your FXML file 'CategoryCard.fxml'.";
         assert lblTitleCategory != null : "fx:id=\"lblTitleCategory\" was not injected: check your FXML file 'CategoryCard.fxml'.";
+    }
+    
+    public void setCategory(Category category) {
+        lblTitleCategory.setText(category.getNameCategory());
+        lblStockCategory.setText(String.valueOf(category.getStockCategory()));
     }
 }
