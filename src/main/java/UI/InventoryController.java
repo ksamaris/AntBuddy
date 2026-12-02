@@ -53,7 +53,7 @@ public class InventoryController {
     
     @FXML
     void handleAddProduct(ActionEvent event) {
-
+        BaseMenuController.navigateTo("/fxml/AddProduct.fxml");
     }
 
     @FXML
