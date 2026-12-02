@@ -15,6 +15,7 @@ import java.util.List;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 
 public class BaseMenuController {
 
@@ -35,6 +36,8 @@ public class BaseMenuController {
 
     @FXML
     private Label lblLogo;
+    
+    private static BaseMenuController instance;
     
     private List<Button> menuButtons;
 
@@ -72,6 +75,8 @@ public class BaseMenuController {
 
     @FXML
     void initialize() {
+        instance = this;
+        
         assert btnCategorias != null : "fx:id=\"btnCategorias\" was not injected: check your FXML file 'BaseMenu.fxml'.";
         assert btnInventario != null : "fx:id=\"btnInventario\" was not injected: check your FXML file 'BaseMenu.fxml'.";
         assert btnMovimientos != null : "fx:id=\"btnMovimientos\" was not injected: check your FXML file 'BaseMenu.fxml'.";
@@ -107,6 +112,25 @@ public class BaseMenuController {
         } catch (IOException e) {
             showView(new Label("No se pudo cargar la pantalla: " + path));
             e.printStackTrace();
+        }
+    }
+    
+    public static void navigateTo(String fxmlPath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                BaseMenuController.class.getResource(fxmlPath)
+            );
+
+            Parent view = loader.load();
+
+            instance.contentArea.getChildren().setAll(view);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+
+            instance.contentArea.getChildren().setAll(
+                new Label("Error al cargar la pantalla")
+            );
         }
     }
 }
