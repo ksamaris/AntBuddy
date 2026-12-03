@@ -44,6 +44,8 @@ public class ProductCardController {
 
     @FXML
     private ProgressBar pbProductStockQuantity;
+    
+    private ImagePicker imagePicker;
 
     @FXML
     void onProductCardClicked(MouseEvent event) {
@@ -61,6 +63,12 @@ public class ProductCardController {
     }
     
     public void setProduct(Product product) {
+        if(product.getProductImageDirection() == null || product.getProductImageDirection() == ""){
+            imagePicker = new ImagePicker(imgProduct, "system/Product.jpeg");
+        }else{
+            imagePicker = new ImagePicker(imgProduct, product.getProductImageDirection());
+        }
+        
         lblNameProduct.setText(product.getProductName());
         lblCategoryProduct.setText(product.getProductCategoryID());
         lblPriceProduct.setText(String.format("$ %,.2f", product.getProductPriceSale()));
