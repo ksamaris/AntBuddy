@@ -126,7 +126,7 @@
                   <ImageView fx:id="imgProductImage" fitHeight="110.0" fitWidth="110.0" layoutX="14.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </Pane>
-            <Button fx:id="btnAddProductChooseImage" alignment="CENTER" layoutX="519.0" layoutY="308.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="156.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: white; -fx-border-color: #AB7E4F;" text="Choose image" textFill="#ab7e4f">
+            <Button fx:id="btnAddProductChooseImage" alignment="CENTER" layoutX="519.0" layoutY="308.0" mnemonicParsing="false" onAction="#handleChooseImage" prefHeight="34.0" prefWidth="156.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: white; -fx-border-color: #AB7E4F;" text="Choose image" textFill="#ab7e4f">
                <font>
                   <Font name="Verdana Bold" size="11.0" />
                </font>
@@ -146,7 +146,7 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Button>
-      <Button fx:id="btnAddProductSave" alignment="CENTER" layoutX="741.0" layoutY="579.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-background-color: #AB7E4F;" text="Save" textFill="#fcf6db">
+      <Button fx:id="btnAddProductSave" alignment="CENTER" layoutX="741.0" layoutY="579.0" mnemonicParsing="false" onAction="#handleSave" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-background-color: #AB7E4F;" text="Save" textFill="#fcf6db">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
