@@ -1,6 +1,8 @@
 package UI;
 
+import Model.Category;
 import Model.Product;
+import Service.CategoryService;
 import Service.ProductService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -102,6 +104,7 @@ public class AddProductController {
     private TextField txtProductID;
     
     private final ProductService productService = new ProductService();
+    private CategoryService categoryService = new CategoryService();
     private ImagePicker imagePicker;
     
     @FXML
@@ -166,5 +169,12 @@ public class AddProductController {
         assert txtProductStockAlert != null : "fx:id=\"txtProductStockAlert\" was not injected: check your FXML file 'AddProduct.fxml'.";
         
         imagePicker = new ImagePicker(imgProductImage);
+        loadCategories();
+    }
+    
+    private void loadCategories(){
+        for (Category category : categoryService.listProductsTable()) {
+            cmbProductCategory.getItems().add(category.getNameCategory());
+        }
     }
 }
