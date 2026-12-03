@@ -51,7 +51,7 @@
             </Pane>
             <ScrollPane fx:id="scpProducts" fitToWidth="true" layoutX="14.0" layoutY="101.0" prefHeight="631.0" prefWidth="716.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="101.0">
                <content>
-                  <FlowPane fx:id="fpProducts" prefHeight="631.0" prefWidth="716.0" />
+                  <FlowPane fx:id="fpProducts" hgap="17.0" prefHeight="631.0" prefWidth="716.0" vgap="17.0" />
                </content>
             </ScrollPane>
          </children></AnchorPane>
