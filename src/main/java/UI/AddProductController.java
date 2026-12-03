@@ -98,6 +98,9 @@ public class AddProductController {
     @FXML
     private TextField txtProductStockAlert;
     
+    @FXML
+    private TextField txtProductID;
+    
     private final ProductService productService = new ProductService();
     private ImagePicker imagePicker;
     
@@ -111,6 +114,7 @@ public class AddProductController {
         try {
             Product product = new Product();
         
+            product.setProductID(txtProductID.getText().trim());
             if (cmbProductCategory.getValue() == null) {
                 product.setProductCategoryID("");
             }else{
