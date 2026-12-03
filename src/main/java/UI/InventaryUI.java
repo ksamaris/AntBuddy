@@ -120,7 +120,6 @@ public class InventaryUI extends javax.swing.JPanel {
      */
     public void openAddPanel(Product p){   
         JDialog dialog = new JDialog((Frame) null, "Add product", true);
-        dialog.setContentPane(new AddProduct(p));
         dialog.pack();
         dialog.setLocationRelativeTo(null);
         dialog.setVisible(true);
