@@ -57,6 +57,13 @@ public class Category {
     public void setDescriptionCategory(String DescriptionCategory) {
         this.DescriptionCategory = DescriptionCategory;
     }
+
+    @Override
+    public String toString() {
+        return NameCategory;
+    }
+    
+    
     
     /**
     * Checks if the product's category code or category name contains the searched text.
