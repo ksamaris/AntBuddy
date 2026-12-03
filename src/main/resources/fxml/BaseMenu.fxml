@@ -8,6 +8,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <BorderPane minHeight="600.0" minWidth="900.0" prefHeight="700.0" prefWidth="1300.0" style="-fx-background-color: #FCF6DB; -fx-font-family: 'Segoe UI', Arial, sans-serif;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.BaseMenuController">
 
@@ -22,14 +23,17 @@
                <children>
                   <Label fx:id="lblLogo" alignment="CENTER" prefHeight="78.0" prefWidth="78.0" style="-fx-background-color: #AB7E4F; -fx-background-insets: 6; -fx-background-radius: 39; -fx-border-color: #C79867; -fx-border-width: 2; -fx-border-radius: 39; -fx-text-fill: white; -fx-font-size: 30px; -fx-font-weight: bold; -fx-cursor: hand;" text="A" />
                   <Label style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="ANTBUDDY" />
-                  <Label style="-fx-text-fill: #93C5FD; -fx-font-size: 11px;" text="Mi almacén" />
+                  <Label style="-fx-text-fill: #FCF6DB; -fx-font-size: 11px;" text="Mi almacén" />
                </children>
             </VBox>
             <Region prefHeight="22.0" />
 
             <Button fx:id="btnInventario" maxWidth="Infinity" minHeight="72.0" mnemonicParsing="false" onAction="#handleInventario" prefHeight="72.0" style="-fx-shape: 'M 24,12 L 204,12 A 12,12 0 0 0 216,0 L 216,72 A 12,12 0 0 0 204,60 L 24,60 A 24,24 0 0 1 0,36 A 24,24 0 0 1 24,12 Z'; -fx-background-color: #FCF6DB; -fx-text-fill: #744A1E; -fx-alignment: CENTER-LEFT; -fx-padding: 0 16 0 24; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;" text="▤   Inventario" />
             <Button fx:id="btnCategorias" maxWidth="Infinity" minHeight="72.0" mnemonicParsing="false" onAction="#handleCategorias" prefHeight="72.0" style="-fx-shape: 'M 24,12 L 204,12 A 12,12 0 0 0 216,0 L 216,72 A 12,12 0 0 0 204,60 L 24,60 A 24,24 0 0 1 0,36 A 24,24 0 0 1 24,12 Z'; -fx-background-color: transparent; -fx-text-fill: #FCF6DB; -fx-alignment: CENTER-LEFT; -fx-padding: 0 16 0 24; -fx-font-size: 14px; -fx-font-weight: normal; -fx-cursor: hand;" text="◈   Categorías" />
-            <Button fx:id="btnMovimientos" maxWidth="Infinity" minHeight="72.0" mnemonicParsing="false" onAction="#handleMovimientos" prefHeight="72.0" style="-fx-shape: 'M 24,12 L 204,12 A 12,12 0 0 0 216,0 L 216,72 A 12,12 0 0 0 204,60 L 24,60 A 24,24 0 0 1 0,36 A 24,24 0 0 1 24,12 Z'; -fx-background-color: transparent; -fx-text-fill: #FCF6DB; -fx-alignment: CENTER-LEFT; -fx-padding: 0 16 0 24; -fx-font-size: 14px; -fx-font-weight: normal; -fx-cursor: hand;" text="⇄   Movimientos" />
+            <Button fx:id="btnMovimientos" maxWidth="Infinity" minHeight="72.0" mnemonicParsing="false" onAction="#handleMovimientos" prefHeight="72.0" style="-fx-shape: 'M 24,12 L 204,12 A 12,12 0 0 0 216,0 L 216,72 A 12,12 0 0 0 204,60 L 24,60 A 24,24 0 0 1 0,36 A 24,24 0 0 1 24,12 Z'; -fx-background-color: transparent; -fx-text-fill: #FCF6DB; -fx-alignment: CENTER-LEFT; -fx-padding: 0 16 0 24; -fx-font-size: 14px; -fx-font-weight: normal; -fx-cursor: hand;" text="⇄   Movimientos">
+               <font>
+                  <Font name="Verdana" size="12.0" />
+               </font></Button>
 
             <Region VBox.vgrow="ALWAYS" />
 
