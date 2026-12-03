@@ -18,15 +18,17 @@ public class ImageService {
     private static final Path PLACEHOLDER = ROOT.resolve("system/Product.jpeg");
 
     /**
-     * Copies the chosen image into images/{folder} and returns its relative path.
+     * Copies the chosen image into images/{folder} and returns its relative
+     * path.
      *
      * @param source the image file chosen by the user.
      * @param folder "products" or "categories".
      * @param name the file name without extension (barcode or category id).
-     * @return the path to store in the database, for example "products/123.png".
+     * @return the path to store in the database, for example
+     * "products/123.png".
      * @throws IOException if the file cannot be copied.
      */
-    public String save(File source, String folder, String name) throws IOException {
+    private String save(File source, String folder, String name) throws IOException {
         String fileName = source.getName();
         String extension = fileName.substring(fileName.lastIndexOf('.'));
 
@@ -38,7 +40,8 @@ public class ImageService {
     }
 
     /**
-     * Loads an image, or the placeholder if the path is empty or the file does not exist.
+     * Loads an image, or the placeholder if the path is empty or the file does
+     * not exist.
      *
      * @param relativePath the path stored in the database, can be null.
      * @param size the width and height of the image.
@@ -52,5 +55,13 @@ public class ImageService {
         }
 
         return new Image(file.toUri().toString(), size, size, true, true);
+    }
+
+    public String saveProductImage(File source, String barcode) throws IOException {
+        return save(source, "products", barcode);
+    }
+
+    public String saveCategoryImage(File source, String categoryId) throws IOException {
+        return save(source, "categories", categoryId);
     }
 }
