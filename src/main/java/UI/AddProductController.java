@@ -1,6 +1,10 @@
 package UI;
 
+import Model.Product;
+import Service.ProductService;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -29,7 +33,7 @@ public class AddProductController {
     private Button btnAddProductSave;
 
     @FXML
-    private ComboBox<?> cmbProductCategory;
+    private ComboBox<String> cmbProductCategory;
 
     @FXML
     private ImageView imgProductImage;
@@ -93,6 +97,40 @@ public class AddProductController {
 
     @FXML
     private TextField txtProductStockAlert;
+    
+    private final ProductService productService = new ProductService();
+    private ImagePicker imagePicker;
+    
+    @FXML
+    void handleChooseImage(ActionEvent event) {
+        imagePicker.chooseImage(btnAddProductChooseImage.getScene().getWindow());
+    }
+    
+    @FXML
+    void handleSave(ActionEvent event) {
+        try {
+            Product product = new Product();
+        
+            if (cmbProductCategory.getValue() == null) {
+                product.setProductCategoryID("");
+            }else{
+                product.setProductCategoryID(cmbProductCategory.getValue());
+            }
+            product.setProductBarcode(txtProductBarcode.getText().trim());
+            product.setProductName(txtProductName.getText().trim());
+            product.setProductStock(Integer.parseInt(txtProductStock.getText().trim()));
+            product.setProductStockAlert(Integer.parseInt(txtProductStockAlert.getText().trim()));
+            product.setProductDescription(taProductDescription.getText().trim());
+            product.setProductPriceCost(Double.parseDouble(txtProductPriceCost.getText().trim()));
+            product.setProductPriceSale(Double.parseDouble(txtProductPriceSale.getText().trim()));
+        
+            String message = productService.saveProduct(product, imagePicker.getSelected());
+            new Alert(Alert.AlertType.INFORMATION, message).show();
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.WARNING, "Prices and stock must be numbers").show();
+        }
+        
+    }
 
     @FXML
     void initialize() {
@@ -122,5 +160,7 @@ public class AddProductController {
         assert txtProductPriceSale != null : "fx:id=\"txtProductPriceSale\" was not injected: check your FXML file 'AddProduct.fxml'.";
         assert txtProductStock != null : "fx:id=\"txtProductStock\" was not injected: check your FXML file 'AddProduct.fxml'.";
         assert txtProductStockAlert != null : "fx:id=\"txtProductStockAlert\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        
+        imagePicker = new ImagePicker(imgProductImage);
     }
 }
