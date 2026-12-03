@@ -2,6 +2,8 @@ package Service;
 
 import Model.Product;
 import Persistence.ProductRepository;
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -9,6 +11,8 @@ import java.util.List;
  * @author kevin
  */
 public class ProductService {
+    
+    private final ImageService imageService = new ImageService();
     
     ProductRepository productrepository = new ProductRepository();
     
@@ -46,18 +50,26 @@ public class ProductService {
         
         return null;
     }
-    
-    public String saveProduct(Product p){
+
+    public String saveProduct(Product p, File image) {
         String error = validateProduct(p);
-        
+
         if (error != null) {
             return error;
         }
-        
-        if(productrepository.insertProduct(p)){
+
+        try {
+            if (image != null) {
+                p.setProductImageDirection(imageService.saveProductImage(image, p.getProductID()));
+            }
+        } catch (IOException e) {
+            return "The image could not be saved";
+        }
+
+        if (productrepository.insertProduct(p)) {
             return "Product successfully saved";
         }
-        
+
         return "The product could not be saved";
     }
     
