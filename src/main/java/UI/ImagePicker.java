@@ -21,9 +21,9 @@ public class ImagePicker {
     private final ImageView preview;
     private File selected;
 
-    public ImagePicker(ImageView preview) {
+    public ImagePicker(ImageView preview, String defaultImage) {
         this.preview = preview;
-        preview.setImage(imageService.load("system/AddImage.jpeg", SIZE));
+        preview.setImage(imageService.load(defaultImage, SIZE));
     }
 
     /**
