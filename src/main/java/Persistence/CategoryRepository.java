@@ -22,7 +22,7 @@ public class CategoryRepository {
         
         ConnectionDB objcon = new ConnectionDB();
         
-        String sql = "SELECT * FROM CATEGORY;";
+        String sql = "SELECT * FROM app.category;";
         
         List<Category> categorieslist = new ArrayList<>();
 

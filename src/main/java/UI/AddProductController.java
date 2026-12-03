@@ -1,0 +1,126 @@
+package UI;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
+
+/**
+ *
+ * @author kevin
+ */
+public class AddProductController {
+    
+    @FXML
+    private AnchorPane apAddProductBase;
+
+    @FXML
+    private Button btnAddProductCancel;
+
+    @FXML
+    private Button btnAddProductChooseImage;
+
+    @FXML
+    private Button btnAddProductSave;
+
+    @FXML
+    private ComboBox<?> cmbProductCategory;
+
+    @FXML
+    private ImageView imgProductImage;
+
+    @FXML
+    private Label lblAddProduct;
+
+    @FXML
+    private Label lblProductBarcode;
+
+    @FXML
+    private Label lblProductCategory;
+
+    @FXML
+    private Label lblProductDescription;
+
+    @FXML
+    private Label lblProductImage;
+
+    @FXML
+    private Label lblProductName;
+
+    @FXML
+    private Label lblProductPriceCost;
+
+    @FXML
+    private Label lblProductPriceSale;
+
+    @FXML
+    private Label lblProductStock;
+
+    @FXML
+    private Label lblProductStockAlert;
+
+    @FXML
+    private Pane pnAddProductForm;
+
+    @FXML
+    private Pane pnProductDescriptionBase;
+
+    @FXML
+    private Pane pnProductImageBase;
+
+    @FXML
+    private TextArea taProductDescription;
+
+    @FXML
+    private TextField txtProductBarcode;
+
+    @FXML
+    private TextField txtProductName;
+
+    @FXML
+    private TextField txtProductPriceCost;
+
+    @FXML
+    private TextField txtProductPriceSale;
+
+    @FXML
+    private TextField txtProductStock;
+
+    @FXML
+    private TextField txtProductStockAlert;
+
+    @FXML
+    void initialize() {
+        assert apAddProductBase != null : "fx:id=\"apAddProductBase\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert btnAddProductCancel != null : "fx:id=\"btnAddProductCancel\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert btnAddProductChooseImage != null : "fx:id=\"btnAddProductChooseImage\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert btnAddProductSave != null : "fx:id=\"btnAddProductSave\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert cmbProductCategory != null : "fx:id=\"cmbProductCategory\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert imgProductImage != null : "fx:id=\"imgProductImage\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblAddProduct != null : "fx:id=\"lblAddProduct\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductBarcode != null : "fx:id=\"lblProductBarcode\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductCategory != null : "fx:id=\"lblProductCategory\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductDescription != null : "fx:id=\"lblProductDescription\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductImage != null : "fx:id=\"lblProductImage\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductName != null : "fx:id=\"lblProductName\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductPriceCost != null : "fx:id=\"lblProductPriceCost\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductPriceSale != null : "fx:id=\"lblProductPriceSale\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductStock != null : "fx:id=\"lblProductStock\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert lblProductStockAlert != null : "fx:id=\"lblProductStockAlert\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert pnAddProductForm != null : "fx:id=\"pnAddProductForm\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert pnProductDescriptionBase != null : "fx:id=\"pnProductDescriptionBase\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert pnProductImageBase != null : "fx:id=\"pnProductImageBase\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert taProductDescription != null : "fx:id=\"taProductDescription\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert txtProductBarcode != null : "fx:id=\"txtProductBarcode\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert txtProductName != null : "fx:id=\"txtProductName\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert txtProductPriceCost != null : "fx:id=\"txtProductPriceCost\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert txtProductPriceSale != null : "fx:id=\"txtProductPriceSale\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert txtProductStock != null : "fx:id=\"txtProductStock\" was not injected: check your FXML file 'AddProduct.fxml'.";
+        assert txtProductStockAlert != null : "fx:id=\"txtProductStockAlert\" was not injected: check your FXML file 'AddProduct.fxml'.";
+    }
+}

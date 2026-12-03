@@ -4,16 +4,30 @@
 
 package com.mycompany.antbuddy;
 
-import UI.MainMenu;
+import java.io.IOException;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
 /**
  *
  * @author kevin
  */
-public class AntBuddy {
+public class AntBuddy extends Application {
+
+    @Override
+    public void start(Stage stage) throws IOException {
+        Parent root = FXMLLoader.load(getClass().getResource("/fxml/BaseMenu.fxml"));
+        stage.setScene(new Scene(root));
+        stage.setTitle("AntBuddy");
+        stage.show();
+    }
 
     public static void main(String[] args) {
-        MainMenu view = new MainMenu();
-        view.setVisible(true);
+        launch(args);
     }
 }

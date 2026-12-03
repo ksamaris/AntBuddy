@@ -2,6 +2,8 @@ package Service;
 
 import Model.Product;
 import Persistence.ProductRepository;
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -9,6 +11,8 @@ import java.util.List;
  * @author kevin
  */
 public class ProductService {
+    
+    private final ImageService imageService = new ImageService();
     
     ProductRepository productrepository = new ProductRepository();
     
@@ -28,36 +32,44 @@ public class ProductService {
      * @return  A message describing the result.
      */
     public String validateProduct(Product p){
-        if(p.getGTIN().trim().isEmpty() || p.getName().trim().isEmpty()){
+        if(p.getProductID().trim().isEmpty() || p.getProductName().trim().isEmpty()){
             return "The GTIN and the product name are required";
         }
         
-        if(p.getPrice() <= 0){
+        if(p.getProductPriceSale()<= 0){
             return "The product's price must be greater than 0";
         }
         
-        if(p.getCategory().trim().isEmpty()){
+        if(p.getProductCategoryID().trim().isEmpty()){
             return "You must select a category";
         }
         
-        if(p.getStock()< 0 || p.getStockMin() < 0 ){
+        if(p.getProductStock()< 0 || p.getProductStockAlert()< 0 ){
             return "Stock levels cannot be negative";
         }
         
         return null;
     }
-    
-    public String saveProduct(Product p){
+
+    public String saveProduct(Product p, File image) {
         String error = validateProduct(p);
-        
+
         if (error != null) {
             return error;
         }
-        
-        if(productrepository.insertProduct(p)){
+
+        try {
+            if (image != null) {
+                p.setProductImageDirection(imageService.saveProductImage(image, p.getProductID()));
+            }
+        } catch (IOException e) {
+            return "The image could not be saved";
+        }
+
+        if (productrepository.insertProduct(p)) {
             return "Product successfully saved";
         }
-        
+
         return "The product could not be saved";
     }
     
