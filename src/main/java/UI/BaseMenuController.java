@@ -48,10 +48,10 @@ public class BaseMenuController {
             + "-fx-font-size: 14px; -fx-cursor: hand; ";
 
     private static final String STYLE_ACTIVE =
-            BASE_STYLE + "-fx-background-color: white; -fx-text-fill: #0B3A66; -fx-font-weight: bold;";
+            BASE_STYLE + "-fx-background-color: #FCF6DB; -fx-text-fill: #744A1E; -fx-font-weight: bold;";
 
     private static final String STYLE_NORMAL =
-            BASE_STYLE + "-fx-background-color: transparent; -fx-text-fill: #BFDBFE; -fx-font-weight: normal;";
+            BASE_STYLE + "-fx-background-color: transparent; -fx-text-fill: #FCF6DB; -fx-font-weight: normal;";
 
     @FXML
     void handleCategorias(ActionEvent event) {
