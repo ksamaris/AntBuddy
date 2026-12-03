@@ -35,7 +35,7 @@ public class AddProductController {
     private Button btnAddProductSave;
 
     @FXML
-    private ComboBox<String> cmbProductCategory;
+    private ComboBox<Category> cmbProductCategory;
 
     @FXML
     private ImageView imgProductImage;
@@ -121,7 +121,7 @@ public class AddProductController {
             if (cmbProductCategory.getValue() == null) {
                 product.setProductCategoryID("");
             }else{
-                product.setProductCategoryID(cmbProductCategory.getValue());
+                product.setProductCategoryID(cmbProductCategory.getValue().getCodeCategory());
             }
             product.setProductBarcode(txtProductBarcode.getText().trim());
             product.setProductName(txtProductName.getText().trim());
@@ -174,7 +174,7 @@ public class AddProductController {
     
     private void loadCategories(){
         for (Category category : categoryService.listProductsTable()) {
-            cmbProductCategory.getItems().add(category.getNameCategory());
+            cmbProductCategory.getItems().add(category);
         }
     }
 }
