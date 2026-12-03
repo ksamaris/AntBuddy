@@ -133,7 +133,7 @@
             </Button>
             <Pane fx:id="pnProductDescriptionBase" layoutX="32.0" layoutY="305.0" prefHeight="137.0" prefWidth="303.0" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB;">
                <children>
-                  <TextArea fx:id="taProductDescription" layoutX="15.0" layoutY="10.0" prefHeight="112.0" prefWidth="274.0" promptText="Detalles del producto" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB; -fx-text-fill: #ab7e4f; -fx-prompt-text-fill: #ab7e4f;" text="Product details" wrapText="true">
+                  <TextArea fx:id="taProductDescription" layoutX="15.0" layoutY="10.0" prefHeight="112.0" prefWidth="274.0" promptText="Product details" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB; -fx-text-fill: #ab7e4f; -fx-prompt-text-fill: #ab7e4f;" wrapText="true">
                      <font>
                         <Font name="Verdana" size="12.0" />
                      </font></TextArea>
