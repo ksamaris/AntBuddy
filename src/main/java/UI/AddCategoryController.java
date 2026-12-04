@@ -4,9 +4,7 @@ package UI;
  *
  * @author kevin
  */
-
 import Model.Category;
-import Model.Product;
 import Service.CategoryService;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -54,13 +52,13 @@ public class AddCategoryController {
 
     @FXML
     private TextArea taCategoryDescription;
-    
+
     @FXML
     private TextField txtCategoryID;
 
     @FXML
     private TextField txtCategoryName;
-    
+
     @FXML
     void handleAddCategoryCancel(ActionEvent event) {
         BaseMenuController.navigateTo("/fxml/Categories.fxml");
@@ -68,25 +66,30 @@ public class AddCategoryController {
 
     @FXML
     void handleCategorySave(ActionEvent event) {
-        boolean confirm = false;
+        
+        String categoryId = txtCategoryID.getText().trim();
+        String categoryName = txtCategoryName.getText().trim();
+        String categoryDescription = taCategoryDescription.getText().trim();
+
+        if (categoryName.isEmpty()) {
+            new Alert(Alert.AlertType.WARNING, "Category name is required").show();
+            return;
+        }
+
         try {
             Category category = new Category();
-        
-            category.setCategoryID(txtCategoryID.getText().trim());
-            category.setCategoryName(txtCategoryName);
-            category.setCategoryDescription(taCategoryDescription.getText().trim());
-            
-            confirm = true;
-        } catch (Exception e) {
-            new Alert(Alert.AlertType.WARNING, "Prices and stock must be numbers").show();
-        }
-        
-        if(confirm == true){
+            category.setCategoryID(categoryId);
+            category.setCategoryName(categoryName);
+            category.setCategoryDescription(categoryDescription);
+
             BaseMenuController.navigateTo("/fxml/Categories.fxml");
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Error saving category: " + e.getMessage()).show();
         }
         
     }
-
+    
     @FXML
     void initialize() {
         assert btnAddCategoryCancel != null : "fx:id=\"btnAddCategoryCancel\" was not injected: check your FXML file 'AddCategory.fxml'.";
@@ -100,7 +103,7 @@ public class AddCategoryController {
         assert taCategoryDescription != null : "fx:id=\"taCategoryDescription\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert txtCategoryID != null : "fx:id=\"txtCategoryID\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert txtCategoryName != null : "fx:id=\"txtCategoryName\" was not injected: check your FXML file 'AddCategory.fxml'.";
-        
+
     }
-    
+
 }
