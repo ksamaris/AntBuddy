@@ -15,9 +15,9 @@
 
 <AnchorPane fx:id="apCategoriesBase" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1070.0" style="-fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.CategoriesController">
    <children>
-      <Pane fx:id="pnTopCategoryMenuBar" layoutX="183.0" prefHeight="83.0" prefWidth="705.0" style="-fx-background-radius: 0 0 35 35; -fx-background-color: #AB7E4F;">
+      <Pane fx:id="pnTopCategoryMenuBar" layoutX="217.0" prefHeight="83.0" prefWidth="635.0" style="-fx-background-radius: 0 0 35 35; -fx-background-color: #AB7E4F;">
          <children>
-            <HBox layoutX="14.0" layoutY="17.0" prefHeight="50.0" prefWidth="675.0" spacing="25.0">
+            <HBox layoutX="14.0" layoutY="17.0" prefHeight="50.0" prefWidth="608.0" spacing="25.0">
                <children>
                   <TextField fx:id="txtSearchCategories" prefHeight="50.0" prefWidth="455.0" promptText="Search..." style="-fx-border-radius: 35; -fx-background-radius: 35; -fx-pref-height: 50; -fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB; -fx-text-fill: #744a1e; -fx-prompt-text-fill: #BDB89B; -fx-border-width: 2;">
                      <font>
@@ -27,14 +27,6 @@
                         <Cursor fx:constant="TEXT" />
                      </cursor>
                   </TextField>
-                  <Button fx:id="btnCategoryFilter" alignment="CENTER" mnemonicParsing="false" onAction="#handleFilter" prefHeight="50.0" prefWidth="80.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB;" text="Filter" textFill="#744a1e">
-                     <cursor>
-                        <Cursor fx:constant="HAND" />
-                     </cursor>
-                     <font>
-                        <Font name="Verdana Bold" size="12.0" />
-                     </font>
-                  </Button>
                   <Button fx:id="btnAddCategory" alignment="CENTER" mnemonicParsing="false" onAction="#handleAddProduct" prefHeight="50.0" prefWidth="120.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB;" text="Add category" textFill="#744a1e">
                      <cursor>
                         <Cursor fx:constant="HAND" />
