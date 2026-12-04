@@ -47,8 +47,8 @@ public class CategoryUI extends javax.swing.JPanel {
                 }
                 
                 Object[] row = {
-                    c.getCodeCategory(),
-                    c.getNameCategory()
+                    c.getCategoryID(),
+                    c.getCategoryName()
                 };
                 modelcategorytable.addRow(row);
             }

@@ -34,8 +34,8 @@ public class CategoryRepository {
                 
                 Category category = new Category();
                 
-                category.setCodeCategory(rs.getString(1));
-                category.setNameCategory(rs.getString(2));
+                category.setCategoryID(rs.getString(1));
+                category.setCategoryName(rs.getString(2));
                 
                 categorieslist.add(category);
             }
