@@ -19,14 +19,14 @@
                   <ImageView fx:id="imgCategory" fitHeight="200.0" fitWidth="216.0" layoutX="21.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </Pane>
-            <Label fx:id="lblTitleCategory" alignment="CENTER" prefHeight="43.0" prefWidth="291.0" text="--" textAlignment="CENTER">
+            <Label fx:id="lblTitleCategory" alignment="CENTER" prefHeight="43.0" prefWidth="291.0" text="--" textAlignment="CENTER" textFill="#744a1e">
                <font>
                   <Font name="Verdana Bold" size="22.0" />
                </font>
                <VBox.margin>
                   <Insets top="5.0" />
                </VBox.margin></Label>
-            <Label fx:id="lblStockCategory" alignment="CENTER" prefHeight="23.0" prefWidth="309.0" text="--">
+            <Label fx:id="lblStockCategory" alignment="CENTER" prefHeight="23.0" prefWidth="309.0" text="--" textFill="#73481e99">
                <font>
                   <Font name="Verdana Bold" size="18.0" />
                </font>
