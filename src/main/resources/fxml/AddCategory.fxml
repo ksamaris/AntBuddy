@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="pnAddCategoryBase" prefHeight="650.0" prefWidth="1070.0" style="-fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Pane layoutX="13.0" prefHeight="88.0" prefWidth="1047.0" style="-fx-background-radius: 0 0 35 35; -fx-background-color: #AB7E4F;">
+         <children>
+            <Pane layoutX="358.0" layoutY="15.0" prefHeight="59.0" prefWidth="331.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB;">
+               <children>
+                  <Label alignment="CENTER" layoutX="60.0" layoutY="8.0" prefHeight="42.0" prefWidth="212.0" text="Add Category" textFill="#ab7e4f">
+                     <font>
+                        <Font name="Verdana Bold" size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+      <Pane fx:id="pnAddCategoryFormBase" layoutX="201.0" layoutY="98.0" prefHeight="463.0" prefWidth="700.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FFFFFF; -fx-border-color: #FFFFFF;">
+         <effect>
+            <DropShadow blurType="ONE_PASS_BOX" height="30.0" offsetX="10.0" offsetY="10.0" radius="14.5" width="30.0">
+               <color>
+                  <Color red="0.6700000166893005" green="0.48418667912483215" blue="0.3215999901294708" opacity="0.3499999940395355" />
+               </color>
+            </DropShadow>
+         </effect>
+         <children>
+            <Label layoutX="30.0" layoutY="157.0" prefHeight="16.0" prefWidth="61.0" text="Name*" textFill="#ab7e4f">
+               <font>
+                  <Font name="Verdana Bold" size="11.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtCategoryName" layoutX="28.0" layoutY="180.0" prefHeight="34.0" prefWidth="645.0" promptText="Example: Cleaning" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB; -fx-prompt-text-fill: #AB7E4F;">
+               <font>
+                  <Font name="Verdana" size="12.0" />
+               </font></TextField>
+            <Label layoutX="28.0" layoutY="232.0" prefHeight="16.0" prefWidth="147.0" text="Description (optional)" textFill="#ab7e4f">
+               <font>
+                  <Font name="Verdana Bold" size="11.0" />
+               </font>
+            </Label>
+            <Label layoutX="234.0" layoutY="14.0" prefHeight="16.0" prefWidth="118.0" text="Imagén (opcional)" textFill="#ab7e4f">
+               <font>
+                  <Font name="Verdana Bold" size="11.0" />
+               </font>
+            </Label>
+            <Pane fx:id="pnImageCategoryBase" layoutX="233.0" layoutY="37.0" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: #FCF6DB; -fx-background-radius: 25;">
+               <children>
+                  <ImageView fx:id="imgCategory" fitHeight="100.0" fitWidth="100.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </Pane>
+            <Button fx:id="btnCategoryChooseImage" alignment="CENTER" layoutX="370.0" layoutY="37.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="118.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: white; -fx-border-color: #AB7E4F;" text="Choose image" textFill="#ab7e4f">
+               <font>
+                  <Font name="Verdana Bold" size="11.0" />
+               </font>
+            </Button>
+            <Pane fx:id="pnCategoryDescriptionBase" layoutX="28.0" layoutY="261.0" prefHeight="161.0" prefWidth="641.0" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB;">
+               <children>
+                  <TextArea fx:id="taCategoryDescription" layoutX="15.0" layoutY="10.0" prefHeight="139.0" prefWidth="612.0" promptText="Detalles del producto" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB; -fx-text-fill: #ab7e4f; -fx-prompt-text-fill: #ab7e4f;" text="Category details" wrapText="true">
+                     <font>
+                        <Font name="Verdana" size="12.0" />
+                     </font>
+                  </TextArea>
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+      <Button fx:id="btnAddCategoryCancel" alignment="CENTER" layoutX="585.0" layoutY="579.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #AB7E4F;" text="Cancel" textFill="#ab7e4f">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <Button fx:id="btnCategorySave" alignment="CENTER" layoutX="738.0" layoutY="579.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-background-color: #AB7E4F;" text="Save" textFill="#fcf6db">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>
