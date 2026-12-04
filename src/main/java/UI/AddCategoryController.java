@@ -5,10 +5,13 @@ package UI;
  * @author kevin
  */
 
+import Model.Category;
+import Model.Product;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -61,7 +64,22 @@ public class AddCategoryController {
 
     @FXML
     void handleCategorySave(ActionEvent event) {
-        BaseMenuController.navigateTo("/fxml/AddCategory.fxml");
+        boolean confirm = false;
+        try {
+            Category category = new Category();
+        
+            category.setCategoryID(txtCategoryName.getText().trim());
+            category.setCategoryDescription(taCategoryDescription.getText().trim());
+            
+            confirm = true;
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.WARNING, "Prices and stock must be numbers").show();
+        }
+        
+        if(confirm == true){
+            BaseMenuController.navigateTo("/fxml/Categories.fxml");
+        }
+        
     }
 
     @FXML
