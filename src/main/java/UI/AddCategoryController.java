@@ -7,6 +7,7 @@ package UI;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -52,6 +53,16 @@ public class AddCategoryController {
 
     @FXML
     private TextField txtCategoryName;
+    
+    @FXML
+    void handleAddCategoryCancel(ActionEvent event) {
+        BaseMenuController.navigateTo("/fxml/Categories.fxml");
+    }
+
+    @FXML
+    void handleCategorySave(ActionEvent event) {
+        BaseMenuController.navigateTo("/fxml/AddCategory.fxml");
+    }
 
     @FXML
     void initialize() {
