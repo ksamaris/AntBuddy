@@ -36,7 +36,7 @@ public class editProductData extends javax.swing.JPanel {
         cmbEditCategory.removeAllItems();
         
         for (Category category : categoryservice.listProductsTable()) {
-            cmbEditCategory.addItem(category.getNameCategory());
+            cmbEditCategory.addItem(category.getCategoryName());
         }
     }
     

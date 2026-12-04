@@ -24,6 +24,8 @@ public class CategoryCardController {
     @FXML
     private Label lblTitleCategory;
     
+    private ImagePicker imagePicker;
+    
     @FXML
     void initialize() {
         assert apCategoryCardBase != null : "fx:id=\"apCategoryCardBase\" was not injected: check your FXML file 'CategoryCard.fxml'.";
@@ -33,7 +35,13 @@ public class CategoryCardController {
     }
     
     public void setCategory(Category category) {
-        lblTitleCategory.setText(category.getNameCategory());
-        lblStockCategory.setText(String.valueOf(category.getStockCategory()));
+        lblTitleCategory.setText(category.getCategoryName());
+        lblStockCategory.setText(String.valueOf(category.getCategoryStock()));
+        
+        if(category.getCategoryImageDirection() == null || category.getCategoryImageDirection() == ""){
+            imagePicker = new ImagePicker(imgCategory, "system/CategoryDefault.png");
+        }else{
+            imagePicker = new ImagePicker(imgCategory, category.getCategoryImageDirection());
+        }
     }
 }

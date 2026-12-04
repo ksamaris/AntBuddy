@@ -121,7 +121,7 @@ public class AddProductController {
             if (cmbProductCategory.getValue() == null) {
                 product.setProductCategoryID("");
             }else{
-                product.setProductCategoryID(cmbProductCategory.getValue().getCodeCategory());
+                product.setProductCategoryID(cmbProductCategory.getValue().getCategoryID());
             }
             product.setProductBarcode(txtProductBarcode.getText().trim());
             product.setProductName(txtProductName.getText().trim());
