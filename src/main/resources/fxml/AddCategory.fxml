@@ -75,12 +75,12 @@
             </Pane>
          </children>
       </Pane>
-      <Button fx:id="btnAddCategoryCancel" alignment="CENTER" layoutX="585.0" layoutY="579.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #AB7E4F;" text="Cancel" textFill="#ab7e4f">
+      <Button fx:id="btnAddCategoryCancel" alignment="CENTER" layoutX="585.0" layoutY="579.0" mnemonicParsing="false" onAction="#handleAddCategoryCancel" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #AB7E4F;" text="Cancel" textFill="#ab7e4f">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Button>
-      <Button fx:id="btnCategorySave" alignment="CENTER" layoutX="738.0" layoutY="579.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-background-color: #AB7E4F;" text="Save" textFill="#fcf6db">
+      <Button fx:id="btnCategorySave" alignment="CENTER" layoutX="738.0" layoutY="579.0" mnemonicParsing="false" onAction="#handleCategorySave" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-background-color: #AB7E4F;" text="Save" textFill="#fcf6db">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
