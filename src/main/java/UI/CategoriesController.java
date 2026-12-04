@@ -63,7 +63,7 @@ public class CategoriesController {
 
     @FXML
     void handleAddCategory(ActionEvent event) {
-        
+        BaseMenuController.navigateTo("/fxml/AddCategory.fxml");
     }
 
     @FXML
