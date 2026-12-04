@@ -10,6 +10,7 @@ public class Category {
     private String CategoryName;
     private int CategoryStock; 
     private String CategoryDescription;
+    private String CategoryImageDirection;
 
     /**
      * Default constructor.
@@ -22,6 +23,7 @@ public class Category {
         this.CategoryName = CategoryName;
         this.CategoryStock = CategoryStock;
         this.CategoryDescription = CategoryDescription;
+        this.CategoryImageDirection = CategoryImageDirection;
     }
     
     // --- Getters and Setters --
@@ -57,6 +59,14 @@ public class Category {
     public void setCategoryDescription(String CategoryDescription) {
         this.CategoryDescription = CategoryDescription;
     }
+
+    public String getCategoryImageDirection() {
+        return CategoryImageDirection;
+    }
+
+    public void setCategoryImageDirection(String CategoryImageDirection) {
+        this.CategoryImageDirection = CategoryImageDirection;
+    }    
 
     @Override
     public String toString() {
