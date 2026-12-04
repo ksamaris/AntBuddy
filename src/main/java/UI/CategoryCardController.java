@@ -33,7 +33,7 @@ public class CategoryCardController {
     }
     
     public void setCategory(Category category) {
-        lblTitleCategory.setText(category.getNameCategory());
-        lblStockCategory.setText(String.valueOf(category.getStockCategory()));
+        lblTitleCategory.setText(category.getCategoryName());
+        lblStockCategory.setText(String.valueOf(category.getCategoryStock()));
     }
 }
