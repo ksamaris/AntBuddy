@@ -7,6 +7,7 @@ package UI;
 
 import Model.Category;
 import Model.Product;
+import Service.CategoryService;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -53,6 +54,9 @@ public class AddCategoryController {
 
     @FXML
     private TextArea taCategoryDescription;
+    
+    @FXML
+    private TextField txtCategoryID;
 
     @FXML
     private TextField txtCategoryName;
@@ -68,7 +72,8 @@ public class AddCategoryController {
         try {
             Category category = new Category();
         
-            category.setCategoryID(txtCategoryName.getText().trim());
+            category.setCategoryID(txtCategoryID.getText().trim());
+            category.setCategoryName(txtCategoryName);
             category.setCategoryDescription(taCategoryDescription.getText().trim());
             
             confirm = true;
@@ -93,8 +98,9 @@ public class AddCategoryController {
         assert pnCategoryDescriptionBase != null : "fx:id=\"pnCategoryDescriptionBase\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert pnImageCategoryBase != null : "fx:id=\"pnImageCategoryBase\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert taCategoryDescription != null : "fx:id=\"taCategoryDescription\" was not injected: check your FXML file 'AddCategory.fxml'.";
+        assert txtCategoryID != null : "fx:id=\"txtCategoryID\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert txtCategoryName != null : "fx:id=\"txtCategoryName\" was not injected: check your FXML file 'AddCategory.fxml'.";
-
+        
     }
-
+    
 }
