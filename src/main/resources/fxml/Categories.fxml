@@ -27,7 +27,6 @@
                         <Cursor fx:constant="TEXT" />
                      </cursor>
                   </TextField>
-                  <Button fx:id="btnAddCategory" alignment="CENTER" mnemonicParsing="false" onAction="#handleAddProduct" prefHeight="50.0" prefWidth="120.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB;" text="Add category" textFill="#744a1e">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>

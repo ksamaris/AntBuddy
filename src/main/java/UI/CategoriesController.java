@@ -62,8 +62,8 @@ public class CategoriesController {
     private List<Category> allCategories = List.of();
 
     @FXML
-    void handleAddProduct(ActionEvent event) {
-
+    void handleAddCategory(ActionEvent event) {
+        BaseMenuController.navigateTo("/fxml/AddCategory.fxml");
     }
 
     @FXML
