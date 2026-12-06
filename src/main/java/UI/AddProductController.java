@@ -2,8 +2,10 @@ package UI;
 
 import Model.Category;
 import Model.Product;
+import Model.UnitMeasure;
 import Service.CategoryService;
 import Service.ProductService;
+import Service.UnitMeasureService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -36,6 +38,9 @@ public class AddProductController {
 
     @FXML
     private ComboBox<Category> cmbProductCategory;
+    
+    @FXML
+    private ComboBox<UnitMeasure> cmbProductUnitMeasure;
 
     @FXML
     private ImageView imgProductImage;
@@ -105,6 +110,7 @@ public class AddProductController {
     
     private final ProductService productService = new ProductService();
     private CategoryService categoryService = new CategoryService();
+    private UnitMeasureService unitMeasureService = new UnitMeasureService();
     private ImagePicker imagePicker;
     
     @FXML
@@ -170,11 +176,17 @@ public class AddProductController {
         
         imagePicker = new ImagePicker(imgProductImage, "system/AddImage.jpeg");
         loadCategories();
+        loadUnitMeasures();
     }
     
     private void loadCategories(){
         for (Category category : categoryService.listProductsTable()) {
             cmbProductCategory.getItems().add(category);
+        }
+    }
+    private void loadUnitMeasures(){
+        for (UnitMeasure unitMeasure : unitMeasureService.uistUnitMeasures()) {
+            cmbProductUnitMeasure.getItems().add(unitMeasure);
         }
     }
 }
