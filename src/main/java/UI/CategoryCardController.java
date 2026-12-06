@@ -4,6 +4,7 @@ import Model.Category;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 
 /**
@@ -25,6 +26,11 @@ public class CategoryCardController {
     private Label lblTitleCategory;
     
     private ImagePicker imagePicker;
+    
+    @FXML
+    void onCategoryCardClicked(MouseEvent event) {
+        
+    }
     
     @FXML
     void initialize() {
