@@ -45,6 +45,7 @@ public class ProductCardController {
     @FXML
     private ProgressBar pbProductStockQuantity;
     
+    private Product product;
     private ImagePicker imagePicker;
 
     @FXML
@@ -64,6 +65,8 @@ public class ProductCardController {
     }
     
     public void setProduct(Product product) {
+        this.product = product;
+        
         if(product.getProductImageDirection() == null || product.getProductImageDirection() == ""){
             imagePicker = new ImagePicker(imgProduct, "system/Product.jpeg");
         }else{
