@@ -42,6 +42,7 @@ public class ProductRepository {
                 product.setProductName(rs.getString("product_name"));
                 product.setProductStock(rs.getInt("product_stock"));
                 product.setProductStockAlert(rs.getInt("product_stock_alert"));
+                product.setProductUnitMeasure(rs.getString("product_unit_measure"));
                 product.setProductDescription(rs.getString("product_description"));
                 product.setProductImageDirection(rs.getString("product_image_path"));
                 product.setProductPriceCost(rs.getDouble("product_price_cost"));
@@ -71,18 +72,18 @@ public class ProductRepository {
             Connection conn = objcon.establishConnection();
             
             String sql = "INSERT INTO app.product "
-                + "(product_id, category_id, product_barcode, product_name, "
-                + "product_stock, product_stock_alert, product_description, "
+                + "(category_id, product_barcode, product_name, "
+                + "product_stock, product_stock_alert, product_unit_measure, product_description, "
                 + "product_image_path, product_price_cost, product_price_sale) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
             
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, p.getProductID());
-            ps.setString(2, p.getProductCategoryID());
-            ps.setString(3, p.getProductBarcode());
-            ps.setString(4, p.getProductName());
-            ps.setInt(5, p.getProductStock());
-            ps.setInt(6, p.getProductStockAlert());
+            ps.setString(1, p.getProductCategoryID());
+            ps.setString(2, p.getProductBarcode());
+            ps.setString(3, p.getProductName());
+            ps.setInt(4, p.getProductStock());
+            ps.setInt(5, p.getProductStockAlert());
+            ps.setString(6, p.getProductUnitMeasure());
             ps.setString(7, p.getProductDescription());
             ps.setString(8, p.getProductImageDirection());
             ps.setDouble(9, p.getProductPriceCost());
@@ -116,6 +117,7 @@ public class ProductRepository {
                 + "product_name = ?, "
                 + "product_stock = ?, "
                 + "product_stock_alert = ?, "
+                + "product_unit_measure = ?, "
                 + "product_description = ?, "
                 + "product_image_path = ?, "
                 + "product_price_cost = ?, "
@@ -128,11 +130,12 @@ public class ProductRepository {
             ps.setString(3, p.getProductName());
             ps.setInt(4, p.getProductStock());
             ps.setInt(5, p.getProductStockAlert());
-            ps.setString(6, p.getProductDescription());
-            ps.setString(7, p.getProductImageDirection());
-            ps.setDouble(8, p.getProductPriceCost());
-            ps.setDouble(9, p.getProductPriceSale());
-            ps.setString(10, p.getProductID());
+            ps.setString(6, p.getProductUnitMeasure());
+            ps.setString(7, p.getProductDescription());
+            ps.setString(8, p.getProductImageDirection());
+            ps.setDouble(9, p.getProductPriceCost());
+            ps.setDouble(10, p.getProductPriceSale());
+            ps.setString(11, p.getProductID());
             
             if (ps.executeUpdate() > 0) {
             updated = true;
