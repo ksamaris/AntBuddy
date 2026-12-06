@@ -1,5 +1,7 @@
 package UI;
 
+import Model.Category;
+import Model.Product;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -81,7 +83,9 @@ public class ProductDetailsController {
 
     @FXML
     private Pane pnDetail1;
-
+    
+    private ImagePicker imagePicker;
+    
     @FXML
     void initialize() {
         assert imgDetailsProduct != null : "fx:id=\"imgDetailsProduct\" was not injected: check your FXML file 'ProductDetails.fxml'.";
@@ -108,5 +112,23 @@ public class ProductDetailsController {
 
     }
 
+    public void loadProductDetails(Product product, Category category){
+        if(product.getProductImageDirection() == null || product.getProductImageDirection() == ""){
+            imagePicker = new ImagePicker(imgDetailsProduct, "system/Product.jpeg");
+        }else{
+            imagePicker = new ImagePicker(imgDetailsProduct, product.getProductImageDirection());
+        }
+        lblDetailsProductName.setText(product.getProductName());
+        lblDetailsProductID.setText(product.getProductID());
+        lblDetailsSKU.setText(product.getProductBarcode());
+        lblDetailsProductCategory.setText(category.getCategoryName());
+        lblDetailsProductCost.setText(String.format("$ %,.2f", product.getProductPriceCost()));
+        lblDetailsProductPrice.setText(String.format("$ %,.2f", product.getProductPriceSale()));
+        lblDetailsProductStock.setText(String.valueOf(product.getProductStock()));
+        lblDetailsProductStockAlertLow.setText(String.valueOf(product.getProductStockAlert()));
+        lblDetailsProductUnitMeasure.setText(product.getProductUnitMeasure());
+        lblDetailsProductDescription.setText(product.getProductDescription());
+        
+    }
 }
 
