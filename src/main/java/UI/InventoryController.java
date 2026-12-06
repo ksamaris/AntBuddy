@@ -56,6 +56,7 @@ public class InventoryController {
     private List<Product> allProducts = List.of();
     
     private static InventoryController instanceInventoryController;
+    public static Product selectedProduct;
     
     @FXML
     void handleAddProduct(ActionEvent event) {
