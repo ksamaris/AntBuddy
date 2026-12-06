@@ -49,16 +49,12 @@
             </TextField>
             <VBox layoutX="30.0" layoutY="102.0" prefHeight="172.0" prefWidth="303.0" spacing="3.0">
                <children>
-                  <Label fx:id="lblProductBarcode" prefHeight="16.0" prefWidth="156.0" text="Barcode/ SKU*" textFill="#ab7e4f">
+                  <Label fx:id="lblProductUnitMeasure" prefHeight="16.0" prefWidth="150.0" text="Unit measure*" textFill="#ab7e4f">
                      <font>
                         <Font name="Verdana Bold" size="11.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="txtProductBarcode" prefHeight="34.0" prefWidth="645.0" promptText="7701234567890" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB; -fx-text-fill: #ab7e4f; -fx-prompt-text-fill: #ab7e4f;">
-                     <font>
-                        <Font name="Verdana" size="12.0" />
-                     </font>
-                  </TextField>
+                  <ComboBox fx:id="cmbProductUnitMeasure" prefHeight="33.0" prefWidth="307.0" promptText="Select a unit measure" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB; -fx-text-fill: #ab7e4f; -fx-prompt-text-fill: #ab7e4f;" />
                   <Label fx:id="lblProductPriceCost" prefHeight="16.0" prefWidth="125.0" text="Purchase price*" textFill="#ab7e4f">
                      <font>
                         <Font name="Verdana Bold" size="11.0" />
@@ -139,16 +135,16 @@
                      </font></TextArea>
                </children>
             </Pane>
-            <Label fx:id="lblProductName1" layoutX="368.0" layoutY="35.0" prefHeight="16.0" prefWidth="61.0" text="ID*" textFill="#ab7e4f">
-               <font>
-                  <Font name="Verdana Bold" size="11.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txtProductID" layoutX="368.0" layoutY="52.0" prefHeight="34.0" prefWidth="303.0" promptText="Example: 7771524381 (max 10 characters)" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB; -fx-text-fill: #ab7e4f; -fx-prompt-text-fill: #ab7e4f;">
+            <TextField fx:id="txtProductBarcode" layoutX="372.0" layoutY="52.0" prefHeight="34.0" prefWidth="303.0" promptText="7701234567890" style="-fx-background-radius: 35; -fx-background-color: #FCF6DB; -fx-text-fill: #ab7e4f; -fx-prompt-text-fill: #ab7e4f;">
                <font>
                   <Font name="Verdana" size="12.0" />
                </font>
             </TextField>
+            <Label fx:id="lblProductBarcode" layoutX="372.0" layoutY="35.0" prefHeight="16.0" prefWidth="156.0" text="Barcode/ SKU*" textFill="#ab7e4f">
+               <font>
+                  <Font name="Verdana Bold" size="11.0" />
+               </font>
+            </Label>
          </children>
       </Pane>
       <Button fx:id="btnAddProductCancel" alignment="CENTER" layoutX="585.0" layoutY="579.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #AB7E4F;" text="Cancel" textFill="#ab7e4f">
