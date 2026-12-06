@@ -49,6 +49,7 @@ public class ProductCardController {
 
     @FXML
     void onProductCardClicked(MouseEvent event) {
+        InventoryController.selectedProduct = product;
         InventoryController.showProductDetails("/fxml/ProductDetails.fxml");
     }
 
