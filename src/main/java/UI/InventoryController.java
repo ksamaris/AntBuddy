@@ -1,6 +1,8 @@
 package UI;
 
+import Model.Category;
 import Model.Product;
+import Service.CategoryService;
 import Service.ProductService;
 import java.io.IOException;
 import java.util.List;
@@ -53,10 +55,12 @@ public class InventoryController {
     private Pane apContentDetailBase;
     
     private final ProductService productService = new ProductService();
+    private final CategoryService categoryService = new CategoryService();
     private List<Product> allProducts = List.of();
     
     private static InventoryController instanceInventoryController;
     public static Product selectedProduct;
+    public static Category selectedCategory;
     
     @FXML
     void handleAddProduct(ActionEvent event) {
@@ -144,7 +148,22 @@ public class InventoryController {
             );
 
             Parent view = loader.load();
+            
+            ProductDetailsController controller = loader.getController();
+            
+            List<Category> categories = instanceInventoryController.categoryService.listProductsTable();
+            
+            Category selectedCategory = null;
 
+            for (Category category : categories) {
+                if (category.getCategoryID().equals(selectedProduct.getProductCategoryID())) { 
+                    selectedCategory = category;
+                    break;
+                }
+            }
+            
+            controller.loadProductDetails(selectedProduct, selectedCategory);
+            
             instanceInventoryController.apContentDetailBase.getChildren().setAll(view);
 
         } catch (IOException e) {
