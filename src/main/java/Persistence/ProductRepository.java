@@ -42,7 +42,7 @@ public class ProductRepository {
                 product.setProductName(rs.getString("product_name"));
                 product.setProductStock(rs.getInt("product_stock"));
                 product.setProductStockAlert(rs.getInt("product_stock_alert"));
-                product.setProductUnitMeasure(rs.getString("product_unit_measure"));
+                product.setProductUnitMeasure(rs.getString("unit_measure_id"));
                 product.setProductDescription(rs.getString("product_description"));
                 product.setProductImageDirection(rs.getString("product_image_path"));
                 product.setProductPriceCost(rs.getDouble("product_price_cost"));
@@ -73,7 +73,7 @@ public class ProductRepository {
             
             String sql = "INSERT INTO app.product "
                 + "(category_id, product_barcode, product_name, "
-                + "product_stock, product_stock_alert, product_unit_measure, product_description, "
+                + "product_stock, product_stock_alert, unit_measure_id, product_description, "
                 + "product_image_path, product_price_cost, product_price_sale) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
             
@@ -117,7 +117,7 @@ public class ProductRepository {
                 + "product_name = ?, "
                 + "product_stock = ?, "
                 + "product_stock_alert = ?, "
-                + "product_unit_measure = ?, "
+                + "unit_measure_id = ?, "
                 + "product_description = ?, "
                 + "product_image_path = ?, "
                 + "product_price_cost = ?, "
