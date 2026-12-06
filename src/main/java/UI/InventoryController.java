@@ -79,6 +79,8 @@ public class InventoryController {
 
     @FXML
     void initialize() {
+        instanceInventoryController = this;
+                
         assert btnAddProduct != null : "fx:id=\"btnAddProduct\" was not injected: check your FXML file 'Inventory.fxml'.";
         assert btnDelete != null : "fx:id=\"btnDelete\" was not injected: check your FXML file 'Inventory.fxml'.";
         assert btnFilter != null : "fx:id=\"btnFilter\" was not injected: check your FXML file 'Inventory.fxml'.";

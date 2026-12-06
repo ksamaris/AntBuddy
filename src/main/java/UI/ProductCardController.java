@@ -49,7 +49,7 @@ public class ProductCardController {
 
     @FXML
     void onProductCardClicked(MouseEvent event) {
-
+        InventoryController.showProductDetails("/fxml/ProductDetails.fxml");
     }
 
     @FXML
