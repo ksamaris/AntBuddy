@@ -9,6 +9,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -48,8 +49,13 @@ public class InventoryController {
     @FXML
     private TextField txtSearchProducts;
     
+    @FXML
+    private Pane apContentDetailBase;
+    
     private final ProductService productService = new ProductService();
     private List<Product> allProducts = List.of();
+    
+    private static InventoryController instanceInventoryController;
     
     @FXML
     void handleAddProduct(ActionEvent event) {
@@ -125,6 +131,25 @@ public class InventoryController {
         } catch (IOException e) {
             e.printStackTrace();
             return new Label("Error loading the card");
+        }
+    }
+    
+    public static void showProductDetails(String fxmlPath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                InventoryController.class.getResource(fxmlPath)
+            );
+
+            Parent view = loader.load();
+
+            instanceInventoryController.apContentDetailBase.getChildren().setAll(view);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+
+            instanceInventoryController.apContentDetailBase.getChildren().setAll(
+                new Label("Error al cargar los detalles de los productos")
+            );
         }
     }
 }
