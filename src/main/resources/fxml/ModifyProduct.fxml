@@ -13,7 +13,7 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="apModifyProductBase" prefHeight="650.0" prefWidth="1070.0" style="-fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.AddProductController">
+<AnchorPane fx:id="apModifyProductBase" prefHeight="650.0" prefWidth="1070.0" style="-fx-background-color: #FCF6DB; -fx-border-color: #FCF6DB;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.ModifyProductController">
    <children>
       <Pane layoutX="13.0" prefHeight="88.0" prefWidth="1047.0" style="-fx-background-radius: 0 0 35 35; -fx-background-color: #AB7E4F;">
          <children>
