@@ -195,6 +195,9 @@ public class ModifyProductController {
 
         loadCategories();
         loadUnitMeasures();
+        if (InventoryController.selectedProduct != null) {
+            setProduct(InventoryController.selectedProduct);
+        }
     }
 
     private void loadCategories() {
