@@ -60,7 +60,7 @@ public class ProductService {
 
         try {
             if (image != null) {
-                p.setProductImageDirection(imageService.saveProductImage(image, p.getProductID()));
+                p.setProductImageDirection(imageService.saveProductImage(image, p.getProductBarcode()));
             }
         } catch (IOException e) {
             return "The image could not be saved";
