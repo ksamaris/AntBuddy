@@ -24,7 +24,12 @@ public class ProductRepository {
         
         ConnectionDB objcon = new ConnectionDB();
         
-        String sql = "SELECT * FROM app.product;";
+        String sql = "SELECT p.product_id, p.category_id, p.product_barcode, p.product_name, "
+           + "p.product_stock, p.product_stock_alert, p.unit_measure_id, "
+           + "u.unit_measure_name, p.product_description, p.product_image_path, "
+           + "p.product_price_cost, p.product_price_sale "
+           + "FROM app.product p "
+           + "JOIN app.unit_measure u ON u.unit_measure_id = p.unit_measure_id";
         
         List<Product> productslist = new ArrayList<>();
 
