@@ -17,6 +17,7 @@ public class Product {
     private int ProductStock;
     private int ProductStockAlert;
     private long ProductUnitMeasureID;
+    private String productUnitMeasureName;
     private String ProductDescription;
     private String ProductImageDirection;
     private double ProductPriceCost;
@@ -28,7 +29,7 @@ public class Product {
     public Product() {
     }
 
-    public Product(String ProductID, String ProductCategoryID, String ProductBarcode, String ProductName, int ProductStock, int ProductStockAlert, long ProductUnitMeasureID, String ProductDescription, String ProductImageDirection, double ProductPriceCost, double ProductPriceSale) {
+    public Product(String ProductID, String ProductCategoryID, String ProductBarcode, String ProductName, int ProductStock, int ProductStockAlert, long ProductUnitMeasureID, String productUnitMeasureName, String ProductDescription, String ProductImageDirection, double ProductPriceCost, double ProductPriceSale) {
         this.ProductID = ProductID;
         this.ProductCategoryID = ProductCategoryID;
         this.ProductBarcode = ProductBarcode;
@@ -36,12 +37,13 @@ public class Product {
         this.ProductStock = ProductStock;
         this.ProductStockAlert = ProductStockAlert;
         this.ProductUnitMeasureID = ProductUnitMeasureID;
+        this.productUnitMeasureName = productUnitMeasureName;
         this.ProductDescription = ProductDescription;
         this.ProductImageDirection = ProductImageDirection;
         this.ProductPriceCost = ProductPriceCost;
         this.ProductPriceSale = ProductPriceSale;
     }
-    
+
     // --- Getters and Setters --
 
     public String getProductID() {
@@ -98,6 +100,14 @@ public class Product {
 
     public void setProductUnitMeasureID(long productUnitMeasureID) {
         this.ProductUnitMeasureID = productUnitMeasureID;
+    }
+
+    public String getProductUnitMeasureName() {
+        return productUnitMeasureName;
+    }
+
+    public void setProductUnitMeasureName(String productUnitMeasureName) {
+        this.productUnitMeasureName = productUnitMeasureName;
     }
 
     public String getProductDescription() {
