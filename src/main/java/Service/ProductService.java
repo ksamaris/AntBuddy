@@ -32,7 +32,7 @@ public class ProductService {
      * @return  A message describing the result.
      */
     public String validateProduct(Product p){
-        if(p.getProductID().trim().isEmpty() || p.getProductName().trim().isEmpty()){
+        if(p.getProductBarcode().trim().isEmpty() || p.getProductName().trim().isEmpty()){
             return "The GTIN and the product name are required";
         }
         
