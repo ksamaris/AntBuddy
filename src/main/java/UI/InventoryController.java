@@ -106,6 +106,10 @@ public class InventoryController {
 
     @FXML
     void handleModify(ActionEvent event) {
+        if (selectedProduct == null) {
+            System.out.println("Select a product in order to modify it.");
+            return;
+        }
         BaseMenuController.navigateTo("/fxml/ModifyProduct.fxml");
     }
 
