@@ -141,7 +141,7 @@ public class ProductRepository {
             ps.setString(8, p.getProductImageDirection());
             ps.setDouble(9, p.getProductPriceCost());
             ps.setDouble(10, p.getProductPriceSale());
-            ps.setString(11, p.getProductID());
+            ps.setLong(11, Long.parseLong(p.getProductID()));
             
             if (ps.executeUpdate() > 0) {
             updated = true;
