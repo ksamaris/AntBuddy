@@ -226,7 +226,7 @@ public class ModifyProductController {
         productImagePath = p.getProductImageDirection();
 
         if (productImagePath == null || productImagePath.isEmpty()) {
-            imagePicker = new ImagePicker(imgModifyProductImage, "system/Product.jpeg");
+            imagePicker = new ImagePicker(imgModifyProductImage, "system/Product.png");
         } else {
             imagePicker = new ImagePicker(imgModifyProductImage, productImagePath);
         }

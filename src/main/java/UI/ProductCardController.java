@@ -68,7 +68,7 @@ public class ProductCardController {
         this.product = product;
         
         if(product.getProductImageDirection() == null || product.getProductImageDirection() == ""){
-            imagePicker = new ImagePicker(imgProduct, "system/Product.jpeg");
+            imagePicker = new ImagePicker(imgProduct, "system/Product.png");
         }else{
             imagePicker = new ImagePicker(imgProduct, product.getProductImageDirection());
         }

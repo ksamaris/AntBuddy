@@ -30,6 +30,6 @@ public class ProductDetailsOffController {
     }
     
     public void setImageProductDetailsOff() {
-        imagePicker = new ImagePicker(imgProductDetailsOff,"system/ProductDetailsOff.jpeg");
+        imagePicker = new ImagePicker(imgProductDetailsOff,"system/ProductDetailsOff.png");
     }
 }

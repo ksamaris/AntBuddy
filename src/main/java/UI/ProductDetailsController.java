@@ -114,7 +114,7 @@ public class ProductDetailsController {
 
     public void loadProductDetails(Product product, Category category){
         if(product.getProductImageDirection() == null || product.getProductImageDirection() == ""){
-            imagePicker = new ImagePicker(imgDetailsProduct, "system/Product.jpeg");
+            imagePicker = new ImagePicker(imgDetailsProduct, "system/Product.png");
         }else{
             imagePicker = new ImagePicker(imgDetailsProduct, product.getProductImageDirection());
         }
