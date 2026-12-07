@@ -97,6 +97,7 @@ public class InventoryController {
     
         txtSearchProducts.textProperty().addListener((obs, oldText, newText) -> showProducts());
         loadProducts();
+        showProductDetailsOff();
     }
     
     private void loadProducts() {
@@ -171,6 +172,25 @@ public class InventoryController {
 
             instanceInventoryController.apContentDetailBase.getChildren().setAll(
                 new Label("Error al cargar los detalles de los productos")
+            );
+        }
+    }
+    
+    private void showProductDetailsOff() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/fxml/ProductDetailsOff.fxml")
+            );
+
+            Parent view = loader.load();
+
+            apContentDetailBase.getChildren().setAll(view);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+
+            apContentDetailBase.getChildren().setAll(
+                new Label("Error loading the initial view")
             );
         }
     }
