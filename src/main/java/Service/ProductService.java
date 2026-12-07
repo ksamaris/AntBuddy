@@ -99,12 +99,12 @@ public class ProductService {
     * @param gtin the GTIN of the product to delete.
     * @return A message describing the result.
     */
-    public String deleteProduct(String gtin){
-        if(gtin == null || gtin.trim().isEmpty()){
-            return "The GTIN is required to delete a product";
+    public String deleteProduct(String productID){
+        if(productID == null || productID.trim().isEmpty()){
+            return "The ID is required to delete a product";
         }
     
-        if(productrepository.deleteProduct(gtin)){
+        if(productrepository.deleteProduct(productID)){
             return "Product successfully deleted";
         }
     
