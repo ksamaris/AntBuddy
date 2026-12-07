@@ -48,6 +48,7 @@ public class ProductRepository {
                 product.setProductStock(rs.getInt("product_stock"));
                 product.setProductStockAlert(rs.getInt("product_stock_alert"));
                 product.setProductUnitMeasureID(rs.getLong("unit_measure_id"));
+                product.setProductUnitMeasureName(rs.getString("unit_measure_name"));
                 product.setProductDescription(rs.getString("product_description"));
                 product.setProductImageDirection(rs.getString("product_image_path"));
                 product.setProductPriceCost(rs.getDouble("product_price_cost"));
