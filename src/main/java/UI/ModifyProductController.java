@@ -225,6 +225,11 @@ public class ModifyProductController {
         productID = p.getProductID();
         productImagePath = p.getProductImageDirection();
 
+        if (productImagePath == null || productImagePath.isEmpty()) {
+            imagePicker = new ImagePicker(imgModifyProductImage, "system/Product.jpeg");
+        } else {
+            imagePicker = new ImagePicker(imgModifyProductImage, productImagePath);
+        }
         txtModifyProductBarcode.setText(p.getProductBarcode());
         txtModifyProductBarcode.setEditable(false);
         txtModifyProductName.setText(p.getProductName());
