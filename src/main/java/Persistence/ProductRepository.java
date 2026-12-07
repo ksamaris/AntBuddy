@@ -84,7 +84,7 @@ public class ProductRepository {
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
             
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, p.getProductCategoryID());
+            ps.setLong(1, Long.parseLong(p.getProductCategoryID()));
             ps.setString(2, p.getProductBarcode());
             ps.setString(3, p.getProductName());
             ps.setInt(4, p.getProductStock());
@@ -131,7 +131,7 @@ public class ProductRepository {
                 + "WHERE product_id = ?";
             
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, p.getProductCategoryID());
+            ps.setLong(1, Long.parseLong(p.getProductCategoryID()));
             ps.setString(2, p.getProductBarcode());
             ps.setString(3, p.getProductName());
             ps.setInt(4, p.getProductStock());
