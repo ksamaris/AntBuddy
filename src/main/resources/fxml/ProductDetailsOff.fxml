@@ -14,7 +14,7 @@
          <children>
             <ImageView fx:id="imgProductDetailsOff" fitHeight="240.0" fitWidth="240.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../images/system/ProductDetailsOff.jpeg" />
+                  <Image url="@../images/system/ProductDetailsOff.jpeg" />
                </image></ImageView>
             <Label alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="31.0" prefWidth="255.0" text="Select a product to view its details" textFill="#744a1e">
                <font>
