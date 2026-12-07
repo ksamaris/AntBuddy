@@ -69,7 +69,8 @@ public class InventoryController {
 
     @FXML
     void handleDelete(ActionEvent event) {
-
+        productService.deleteProduct(selectedProduct.getProductID());
+        loadProducts();
     }
 
     @FXML
