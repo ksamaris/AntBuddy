@@ -120,6 +120,8 @@ public class ModifyProductController {
     private CategoryService categoryService = new CategoryService();
     private UnitMeasureService unitMeasureService = new UnitMeasureService();
     private ImagePicker imagePicker;
+    private String productID;
+    private String productImagePath;
 
     @FXML
     void handleChooseImage(ActionEvent event) {
@@ -179,6 +181,9 @@ public class ModifyProductController {
     }
 
     public void setProduct(Product p) {
+        productID = p.getProductID();
+        productImagePath = p.getProductImageDirection();
+        
         txtModifyProductBarcode.setText(p.getProductBarcode());
         txtModifyProductBarcode.setEditable(false);
         txtModifyProductName.setText(p.getProductName());
