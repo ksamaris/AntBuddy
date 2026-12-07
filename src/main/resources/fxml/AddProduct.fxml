@@ -147,7 +147,7 @@
             </Label>
          </children>
       </Pane>
-      <Button fx:id="btnAddProductCancel" alignment="CENTER" layoutX="585.0" layoutY="579.0" mnemonicParsing="false" onAction="#handleAddCancel" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #AB7E4F;" text="Cancel" textFill="#ab7e4f">
+      <Button fx:id="btnAddProductCancel" alignment="CENTER" layoutX="585.0" layoutY="579.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: #FCF6DB; -fx-border-color: #AB7E4F;" text="Cancel" textFill="#ab7e4f">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
