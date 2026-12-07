@@ -20,10 +20,16 @@ public class ProductDetailsOffController {
 
     @FXML
     private ImageView imgProductDetailsOff;
+    
+    private ImagePicker imagePicker;
 
     @FXML
     void initialize() {
         assert imgProductDetailsOff != null : "fx:id=\"imgProductDetailsOff\" was not injected: check your FXML file 'ProductDetailsOff.fxml'.";
         
+    }
+    
+    public void setImageProductDetailsOff() {
+        imagePicker = new ImagePicker(imgProductDetailsOff,"system/ProductDetailsOff.jpeg");
     }
 }

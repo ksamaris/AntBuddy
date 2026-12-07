@@ -184,6 +184,9 @@ public class InventoryController {
 
             Parent view = loader.load();
 
+            ProductDetailsOffController controller = loader.getController();
+            controller.setImageProductDetailsOff();
+            
             apContentDetailBase.getChildren().setAll(view);
 
         } catch (IOException e) {
