@@ -39,7 +39,7 @@ public class CategoryService {
 
         return null;
     }
-    
+
     /**
      * Validates and saves a new category.
      *
@@ -58,5 +58,29 @@ public class CategoryService {
         }
 
         return "The category could not be saved";
+    }
+
+    /**
+     * Validates and updates an existing category.
+     *
+     * @param c the category with the new information.
+     * @return a message describing the result.
+     */
+    public String updateCategory(Category c) {
+        if (c.getCategoryID() == null || c.getCategoryID().trim().isEmpty()) {
+            return "The ID is required to update a category";
+        }
+
+        String error = validateCategory(c);
+
+        if (error != null) {
+            return error;
+        }
+
+        if (categoriesrepository.updateCategory(c)) {
+            return "Category successfully updated";
+        }
+
+        return "The category could not be updated";
     }
 }
