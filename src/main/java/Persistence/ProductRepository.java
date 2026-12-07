@@ -174,7 +174,7 @@ public class ProductRepository {
             String sql = "DELETE FROM app.product WHERE product_id = ?";
         
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, productID);
+            ps.setLong(1, Long.parseLong(productID));
         
             if (ps.executeUpdate() > 0) {
                 deleted = true;
