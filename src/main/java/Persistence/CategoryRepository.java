@@ -74,4 +74,26 @@ public class CategoryRepository {
             return false;
         }
     }
+
+    public boolean updateCategory(Category c) {
+        String sql = "UPDATE app.category SET "
+                + "category_name = ?, category_stock = ?, "
+                + "category_description = ?, category_image_path = ? "
+                + "WHERE category_id = ?";
+
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, c.getCategoryName());
+            ps.setInt(2, c.getCategoryStock());
+            ps.setString(3, c.getCategoryDescription());
+            ps.setString(4, c.getCategoryImageDirection());
+            ps.setLong(5, Long.parseLong(c.getCategoryID()));
+
+            return ps.executeUpdate() > 0;
+
+        } catch (Exception e) {
+            System.err.println("ERROR: " + e);
+            return false;
+        }
+    }
 }
