@@ -15,7 +15,7 @@ import javafx.scene.image.Image;
 public class ImageService {
 
     private static final Path ROOT = Path.of("images");
-    private static final Path PLACEHOLDER = ROOT.resolve("system/Product.jpeg");
+    private static final Path PLACEHOLDER = ROOT.resolve("system/Product.png");
 
     /**
      * Copies the chosen image into images/{folder} and returns its relative

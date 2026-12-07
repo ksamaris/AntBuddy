@@ -185,7 +185,7 @@ public class AddProductController {
         assert txtProductStock != null : "fx:id=\"txtProductStock\" was not injected: check your FXML file 'AddProduct.fxml'.";
         assert txtProductStockAlert != null : "fx:id=\"txtProductStockAlert\" was not injected: check your FXML file 'AddProduct.fxml'.";
 
-        imagePicker = new ImagePicker(imgProductImage, "system/AddImage.jpeg");
+        imagePicker = new ImagePicker(imgProductImage, "system/AddImage.png");
         loadCategories();
         loadUnitMeasures();
     }
