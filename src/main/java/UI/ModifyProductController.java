@@ -157,6 +157,10 @@ public class ModifyProductController {
 
             String message = productService.updateProduct(product);
             new Alert(Alert.AlertType.INFORMATION, message).show();
+            if (message.equals("Product successfully updated")) {
+                InventoryController.selectedProduct = null;
+                BaseMenuController.navigateTo("/fxml/Inventory.fxml");
+            }
         } catch (NumberFormatException e) {
             new Alert(Alert.AlertType.WARNING, "Prices and stock must be numbers").show();
         }
