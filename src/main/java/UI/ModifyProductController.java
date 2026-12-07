@@ -163,6 +163,11 @@ public class ModifyProductController {
     }
 
     @FXML
+    void handleModifyCancel(ActionEvent event) {
+        BaseMenuController.navigateTo("/fxml/Inventory.fxml");
+    }
+
+    @FXML
     void initialize() {
         assert apModifyProductBase != null : "fx:id=\"apModifyProductBase\" was not injected: check your FXML file 'ModifyProduct.fxml'.";
         assert btnModifyProductCancel != null : "fx:id=\"btnModifyProductCancel\" was not injected: check your FXML file 'ModifyProduct.fxml'.";
