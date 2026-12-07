@@ -122,13 +122,19 @@ public class AddProductController {
     void handleSave(ActionEvent event) {
         try {
             Product product = new Product();
-        
-            product.setProductID(txtProductID.getText().trim());
+            
             if (cmbProductCategory.getValue() == null) {
                 product.setProductCategoryID("");
             }else{
                 product.setProductCategoryID(cmbProductCategory.getValue().getCategoryID());
             }
+            
+            if (cmbProductUnitMeasure.getValue() == null) {
+                new Alert(Alert.AlertType.WARNING, "You must select a unit of measure").show();
+                return;
+            }
+            product.setProductUnitMeasureID(cmbProductUnitMeasure.getValue().getUnitMeasureID());
+            
             product.setProductBarcode(txtProductBarcode.getText().trim());
             product.setProductName(txtProductName.getText().trim());
             product.setProductStock(Integer.parseInt(txtProductStock.getText().trim()));
