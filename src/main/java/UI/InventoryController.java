@@ -20,8 +20,8 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 
 /**
- * Controller of Inventory.fxml. Shows the products of the inventory
- * and handles the search, add, modify and delete actions.
+ * Controller of Inventory.fxml. Shows the products of the inventory and handles
+ * the search, add, modify and delete actions.
  *
  * @author kevin
  */
@@ -50,18 +50,18 @@ public class InventoryController {
 
     @FXML
     private TextField txtSearchProducts;
-    
+
     @FXML
     private Pane apContentDetailBase;
-    
+
     private final ProductService productService = new ProductService();
     private final CategoryService categoryService = new CategoryService();
     private List<Product> allProducts = List.of();
-    
+
     private static InventoryController instanceInventoryController;
     public static Product selectedProduct;
     public static Category selectedCategory;
-    
+
     @FXML
     void handleAddProduct(ActionEvent event) {
         BaseMenuController.navigateTo("/fxml/AddProduct.fxml");
@@ -69,8 +69,34 @@ public class InventoryController {
 
     @FXML
     void handleDelete(ActionEvent event) {
-        productService.deleteProduct(selectedProduct.getProductID());
-        loadProducts();
+        if (selectedProduct == null) {
+            System.out.println("No product selected");
+            return;
+        }
+
+        try {
+            if (ConfirmationMessageConfig.show(
+                    "Delete product",
+                    "Are you sure you want to delete this product from your inventory? This action cannot be undone.",
+                    "Delete",
+                    "Cancel")) {
+
+                String result = productService.deleteProduct(
+                        selectedProduct.getProductID()
+                );
+
+                System.out.println(result);
+
+                if (result.equals("Product successfully deleted")) {
+                    selectedProduct = null;
+                    loadProducts();
+                    showProductDetailsOff();
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error showing confirmation window: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -86,7 +112,7 @@ public class InventoryController {
     @FXML
     void initialize() {
         instanceInventoryController = this;
-                
+
         assert btnAddProduct != null : "fx:id=\"btnAddProduct\" was not injected: check your FXML file 'Inventory.fxml'.";
         assert btnDelete != null : "fx:id=\"btnDelete\" was not injected: check your FXML file 'Inventory.fxml'.";
         assert btnFilter != null : "fx:id=\"btnFilter\" was not injected: check your FXML file 'Inventory.fxml'.";
@@ -95,12 +121,12 @@ public class InventoryController {
         assert pnDetail != null : "fx:id=\"pnDetail\" was not injected: check your FXML file 'Inventory.fxml'.";
         assert scpProducts != null : "fx:id=\"scpProducts\" was not injected: check your FXML file 'Inventory.fxml'.";
         assert txtSearchProducts != null : "fx:id=\"txtSearchProducts\" was not injected: check your FXML file 'Inventory.fxml'.";
-    
+
         txtSearchProducts.textProperty().addListener((obs, oldText, newText) -> showProducts());
         loadProducts();
         showProductDetailsOff();
     }
-    
+
     private void loadProducts() {
         Task<List<Product>> task = new Task<>() {
             @Override
@@ -112,8 +138,8 @@ public class InventoryController {
             allProducts = task.getValue();
             showProducts();
         });
-        task.setOnFailed(e ->
-                fpProducts.getChildren().setAll(new Label("The products could not be loaded")));
+        task.setOnFailed(e
+                -> fpProducts.getChildren().setAll(new Label("The products could not be loaded")));
 
         Thread thread = new Thread(task);
         thread.setDaemon(true);
@@ -142,59 +168,59 @@ public class InventoryController {
             return new Label("Error loading the card");
         }
     }
-    
+
     public static void showProductDetails(String fxmlPath) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                InventoryController.class.getResource(fxmlPath)
+                    InventoryController.class.getResource(fxmlPath)
             );
 
             Parent view = loader.load();
-            
+
             ProductDetailsController controller = loader.getController();
-            
+
             List<Category> categories = instanceInventoryController.categoryService.listProductsTable();
-            
+
             Category selectedCategory = null;
 
             for (Category category : categories) {
-                if (category.getCategoryID().equals(selectedProduct.getProductCategoryID())) { 
+                if (category.getCategoryID().equals(selectedProduct.getProductCategoryID())) {
                     selectedCategory = category;
                     break;
                 }
             }
-            
+
             controller.loadProductDetails(selectedProduct, selectedCategory);
-            
+
             instanceInventoryController.apContentDetailBase.getChildren().setAll(view);
 
         } catch (IOException e) {
             e.printStackTrace();
 
             instanceInventoryController.apContentDetailBase.getChildren().setAll(
-                new Label("Error al cargar los detalles de los productos")
+                    new Label("Error al cargar los detalles de los productos")
             );
         }
     }
-    
+
     private void showProductDetailsOff() {
         try {
             FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/fxml/ProductDetailsOff.fxml")
+                    getClass().getResource("/fxml/ProductDetailsOff.fxml")
             );
 
             Parent view = loader.load();
 
             ProductDetailsOffController controller = loader.getController();
             controller.setImageProductDetailsOff();
-            
+
             apContentDetailBase.getChildren().setAll(view);
 
         } catch (IOException e) {
             e.printStackTrace();
 
             apContentDetailBase.getChildren().setAll(
-                new Label("Error loading the initial view")
+                    new Label("Error loading the initial view")
             );
         }
     }
