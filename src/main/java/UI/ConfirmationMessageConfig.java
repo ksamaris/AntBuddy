@@ -21,7 +21,7 @@ public class ConfirmationMessageConfig {
 
         FXMLLoader loader = new FXMLLoader(
                 ConfirmationMessageConfig.class.getResource(
-                        "/UI/ConfirmationMessage.fxml"
+                        "/fxml/ConfirmationMessage.fxml"
                 )
         );
 
