@@ -56,9 +56,10 @@ public class ImageService {
 
         return new Image(file.toUri().toString(), size, size, true, true);
     }
-
+    
     public String saveProductImage(File source, String barcode) throws IOException {
-        return save(source, "products", barcode);
+        String uniqueName = barcode + "_" + System.currentTimeMillis();
+        return save(source, "products", uniqueName);
     }
 
     public String saveCategoryImage(File source, String categoryId) throws IOException {
