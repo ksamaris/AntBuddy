@@ -58,6 +58,8 @@ public class AddCategoryController {
 
     @FXML
     private TextField txtCategoryName;
+    
+    private CategoryService categoryService = new CategoryService();
 
     @FXML
     void handleAddCategoryCancel(ActionEvent event) {
@@ -66,22 +68,13 @@ public class AddCategoryController {
 
     @FXML
     void handleCategorySave(ActionEvent event) {
-        
-        String categoryId = txtCategoryID.getText().trim();
-        String categoryName = txtCategoryName.getText().trim();
-        String categoryDescription = taCategoryDescription.getText().trim();
-
-        if (categoryName.isEmpty()) {
-            new Alert(Alert.AlertType.WARNING, "Category name is required").show();
-            return;
-        }
-
         try {
             Category category = new Category();
-            category.setCategoryID(categoryId);
-            category.setCategoryName(categoryName);
-            category.setCategoryDescription(categoryDescription);
-
+            
+            category.setCategoryName(txtCategoryName.getText().trim());
+            category.setCategoryDescription(taCategoryDescription.getText().trim());
+            
+            String message = categoryService.saveCategory(category);
             BaseMenuController.navigateTo("/fxml/Categories.fxml");
         } catch (Exception e) {
             e.printStackTrace();
