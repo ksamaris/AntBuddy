@@ -126,7 +126,7 @@ public class ProductDetailsController {
         lblDetailsProductPrice.setText(String.format("$ %,.2f", product.getProductPriceSale()));
         lblDetailsProductStock.setText(String.valueOf(product.getProductStock()));
         lblDetailsProductStockAlertLow.setText(String.valueOf(product.getProductStockAlert()));
-        lblDetailsProductUnitMeasure.setText(product.getProductUnitMeasure());
+        lblDetailsProductUnitMeasure.setText(product.getProductUnitMeasureName());
         lblDetailsProductDescription.setText(product.getProductDescription());
         
     }
