@@ -42,7 +42,7 @@ public class ProductRepository {
                 product.setProductName(rs.getString("product_name"));
                 product.setProductStock(rs.getInt("product_stock"));
                 product.setProductStockAlert(rs.getInt("product_stock_alert"));
-                product.setProductUnitMeasure(rs.getString("unit_measure_id"));
+                product.setProductUnitMeasureID(rs.getLong("unit_measure_id"));
                 product.setProductDescription(rs.getString("product_description"));
                 product.setProductImageDirection(rs.getString("product_image_path"));
                 product.setProductPriceCost(rs.getDouble("product_price_cost"));
@@ -83,7 +83,7 @@ public class ProductRepository {
             ps.setString(3, p.getProductName());
             ps.setInt(4, p.getProductStock());
             ps.setInt(5, p.getProductStockAlert());
-            ps.setString(6, p.getProductUnitMeasure());
+            ps.setLong(6, p.getProductUnitMeasureID());
             ps.setString(7, p.getProductDescription());
             ps.setString(8, p.getProductImageDirection());
             ps.setDouble(9, p.getProductPriceCost());
@@ -130,7 +130,7 @@ public class ProductRepository {
             ps.setString(3, p.getProductName());
             ps.setInt(4, p.getProductStock());
             ps.setInt(5, p.getProductStockAlert());
-            ps.setString(6, p.getProductUnitMeasure());
+            ps.setLong(6, p.getProductUnitMeasureID());
             ps.setString(7, p.getProductDescription());
             ps.setString(8, p.getProductImageDirection());
             ps.setDouble(9, p.getProductPriceCost());

@@ -16,7 +16,7 @@ public class Product {
     private String ProductName;
     private int ProductStock;
     private int ProductStockAlert;
-    private long productUnitMeasureID;
+    private long ProductUnitMeasureID;
     private String ProductDescription;
     private String ProductImageDirection;
     private double ProductPriceCost;
@@ -28,14 +28,14 @@ public class Product {
     public Product() {
     }
 
-    public Product(String ProductID, String ProductCategoryID, String ProductBarcode, String ProductName, int ProductStock, int ProductStockAlert, long productUnitMeasureID, String ProductDescription, String ProductImageDirection, double ProductPriceCost, double ProductPriceSale) {
+    public Product(String ProductID, String ProductCategoryID, String ProductBarcode, String ProductName, int ProductStock, int ProductStockAlert, long ProductUnitMeasureID, String ProductDescription, String ProductImageDirection, double ProductPriceCost, double ProductPriceSale) {
         this.ProductID = ProductID;
         this.ProductCategoryID = ProductCategoryID;
         this.ProductBarcode = ProductBarcode;
         this.ProductName = ProductName;
         this.ProductStock = ProductStock;
         this.ProductStockAlert = ProductStockAlert;
-        this.productUnitMeasureID = productUnitMeasureID;
+        this.ProductUnitMeasureID = ProductUnitMeasureID;
         this.ProductDescription = ProductDescription;
         this.ProductImageDirection = ProductImageDirection;
         this.ProductPriceCost = ProductPriceCost;
@@ -93,11 +93,11 @@ public class Product {
     }
 
     public long getProductUnitMeasureID() {
-        return productUnitMeasureID;
+        return ProductUnitMeasureID;
     }
 
     public void setProductUnitMeasureID(long productUnitMeasureID) {
-        this.productUnitMeasureID = productUnitMeasureID;
+        this.ProductUnitMeasureID = productUnitMeasureID;
     }
 
     public String getProductDescription() {
