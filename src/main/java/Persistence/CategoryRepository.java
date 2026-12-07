@@ -96,4 +96,18 @@ public class CategoryRepository {
             return false;
         }
     }
+
+    public boolean deleteCategory(String categoryID) {
+        String sql = "DELETE FROM app.category WHERE category_id = ?";
+
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, Long.parseLong(categoryID));
+            return ps.executeUpdate() > 0;
+
+        } catch (Exception e) {
+            System.err.println("ERROR: " + e);
+            return false;
+        }
+    }
 }
