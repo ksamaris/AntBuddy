@@ -39,4 +39,24 @@ public class CategoryService {
 
         return null;
     }
+    
+    /**
+     * Validates and saves a new category.
+     *
+     * @param c the category to save.
+     * @return a message describing the result.
+     */
+    public String saveCategory(Category c) {
+        String error = validateCategory(c);
+
+        if (error != null) {
+            return error;
+        }
+
+        if (categoriesrepository.insertCategory(c)) {
+            return "Category successfully saved";
+        }
+
+        return "The category could not be saved";
+    }
 }
