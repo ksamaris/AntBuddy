@@ -106,7 +106,7 @@ public class InventoryController {
 
     @FXML
     void handleModify(ActionEvent event) {
-
+        BaseMenuController.navigateTo("/fxml/ModifyProduct.fxml");
     }
 
     @FXML
