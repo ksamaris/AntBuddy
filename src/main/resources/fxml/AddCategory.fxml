@@ -59,7 +59,7 @@
                   <ImageView fx:id="imgCategory" fitHeight="100.0" fitWidth="100.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </Pane>
-            <Button fx:id="btnCategoryChooseImage" alignment="CENTER" layoutX="370.0" layoutY="37.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="118.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: white; -fx-border-color: #AB7E4F;" text="Choose image" textFill="#ab7e4f">
+            <Button fx:id="btnCategoryChooseImage" alignment="CENTER" layoutX="370.0" layoutY="37.0" mnemonicParsing="false" onAction="#handleChooseImageCategory" prefHeight="34.0" prefWidth="118.0" style="-fx-background-radius: 35; -fx-border-radius: 35; -fx-background-color: white; -fx-border-color: #AB7E4F;" text="Choose image" textFill="#ab7e4f">
                <font>
                   <Font name="Verdana Bold" size="11.0" />
                </font>
