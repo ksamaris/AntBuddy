@@ -80,7 +80,7 @@ public class AddCategoryController {
             category.setCategoryName(txtCategoryName.getText().trim());
             category.setCategoryDescription(taCategoryDescription.getText().trim());
             
-            String message = categoryService.saveCategory(category);
+            String message = categoryService.saveCategory(category, imagePicker.getSelected());
             BaseMenuController.navigateTo("/fxml/Categories.fxml");
         } catch (Exception e) {
             e.printStackTrace();

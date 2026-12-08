@@ -2,6 +2,8 @@ package Service;
 
 import Model.Category;
 import Persistence.CategoryRepository;
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -9,6 +11,8 @@ import java.util.List;
  * @author kevin
  */
 public class CategoryService {
+
+    private final ImageService imageService = new ImageService();
 
     CategoryRepository categoriesrepository = new CategoryRepository();
 
@@ -46,11 +50,20 @@ public class CategoryService {
      * @param c the category to save.
      * @return a message describing the result.
      */
-    public String saveCategory(Category c) {
+    public String saveCategory(Category c, File image) {
         String error = validateCategory(c);
 
         if (error != null) {
             return error;
+        }
+
+        try {
+            if (image != null) {
+                c.setCategoryImageDirection(
+                        imageService.saveCategoryImage(image, c.getCategoryID()));
+            }
+        } catch (IOException e) {
+            return "The image could not be saved";
         }
 
         if (categoriesrepository.insertCategory(c)) {
@@ -83,7 +96,7 @@ public class CategoryService {
 
         return "The category could not be updated";
     }
-    
+
     /**
      * Deletes a category, only if it has no products.
      *
