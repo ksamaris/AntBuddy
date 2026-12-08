@@ -60,10 +60,16 @@ public class AddCategoryController {
     private TextField txtCategoryName;
     
     private CategoryService categoryService = new CategoryService();
+    private ImagePicker imagePicker;
 
     @FXML
     void handleAddCategoryCancel(ActionEvent event) {
         BaseMenuController.navigateTo("/fxml/Categories.fxml");
+    }
+    
+    @FXML
+    void handleChooseImageCategory(ActionEvent event) {
+        imagePicker.chooseImage(btnCategoryChooseImage.getScene().getWindow());
     }
 
     @FXML
@@ -96,7 +102,8 @@ public class AddCategoryController {
         assert taCategoryDescription != null : "fx:id=\"taCategoryDescription\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert txtCategoryID != null : "fx:id=\"txtCategoryID\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert txtCategoryName != null : "fx:id=\"txtCategoryName\" was not injected: check your FXML file 'AddCategory.fxml'.";
-
+        
+        imagePicker = new ImagePicker(imgCategory, "system/AddImage.png");
     }
 
 }
