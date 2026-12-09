@@ -60,6 +60,7 @@ public class CategoriesController {
     
     private final CategoryService categoryService = new CategoryService();
     private List<Category> allCategories = List.of();
+    public static Category selectedCategoryCard;
 
     @FXML
     void handleAddCategory(ActionEvent event) {
