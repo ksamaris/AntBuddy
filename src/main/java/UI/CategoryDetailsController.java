@@ -67,6 +67,9 @@ public class CategoryDetailsController {
 
     @FXML
     private Label lblCategoryID;
+    
+    @FXML
+    private Label lblCategoryDescription;
 
     @FXML
     private Label lblCategoryStock;
