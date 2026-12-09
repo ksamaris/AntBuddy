@@ -26,10 +26,16 @@ public class CategoryCardController {
     private Label lblTitleCategory;
     
     private ImagePicker imagePicker;
+    private Category category;
     
     @FXML
     void onCategoryCardClicked(MouseEvent event) {
-        
+        if (category == null) {
+            System.err.println("No category selected.");
+            return;
+        }
+        CategoriesController.selectedCategoryCard = category;
+        BaseMenuController.navigateTo("/fxml/CategoryDetails.fxml");
     }
     
     @FXML
@@ -41,6 +47,7 @@ public class CategoryCardController {
     }
     
     public void setCategory(Category category) {
+        this.category = category;
         lblTitleCategory.setText(category.getCategoryName());
         lblStockCategory.setText(String.valueOf(category.getCategoryStock()));
         
