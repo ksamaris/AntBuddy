@@ -8,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Set;
 
 /**
  *
@@ -288,4 +289,50 @@ public class ProductRepository {
     public int getCategoriesCount() {
         return getNumber("SELECT COUNT(*) FROM app.category");
     }
+
+    public boolean assignProductsToCategory(Set<String> productIDs, String categoryID) {
+
+        if (productIDs == null || productIDs.isEmpty()
+                || categoryID == null || categoryID.isBlank()) {
+            return false;
+        }
+
+        String sql = "UPDATE app.product SET category_id = ? WHERE product_id = ?";
+
+        try (Connection conn = new ConnectionDB().establishConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            conn.setAutoCommit(false);
+
+            try {
+                long categoryId = Long.parseLong(categoryID);
+
+                for (String productID : productIDs) {
+                    ps.setLong(1, categoryId);
+                    ps.setLong(2, Long.parseLong(productID));
+                    ps.addBatch();
+                }
+
+                int[] results = ps.executeBatch();
+
+                for (int result : results) {
+                    if (result == Statement.EXECUTE_FAILED) {
+                        conn.rollback();
+                        return false;
+                    }
+                }
+
+                conn.commit();
+                return true;
+
+            } catch (SQLException | NumberFormatException e) {
+                conn.rollback();
+                throw e;
+            }
+
+        } catch (SQLException | NumberFormatException e) {
+            System.err.println("ERROR assigning products to category: " + e.getMessage());
+            return false;
+        }
+    }    
 }
