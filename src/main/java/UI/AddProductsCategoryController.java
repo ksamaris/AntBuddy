@@ -4,7 +4,13 @@ import Model.Category;
 import Model.Product;
 import Service.ImageService;
 import Service.ProductService;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
@@ -14,6 +20,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -75,6 +82,8 @@ public class AddProductsCategoryController {
     private final ProductService productService = new ProductService();
     private final ImageService imageService = new ImageService();
     private FilteredList<Product> filteredProducts;
+    private final Set<String> selectedProducts = new HashSet<>();
+    private final Map<String, BooleanProperty> productSelection = new HashMap<>();
 
     @FXML
     void handleAddProductCategory(ActionEvent event) {
@@ -94,7 +103,7 @@ public class AddProductsCategoryController {
     @FXML
     void initialize() {
         category = CategoriesController.selectedCategoryCard;
-        
+
         assert apAddProductsCategory != null : "fx:id=\"apAddProductsCategory\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
         assert btnAddProductCategory != null : "fx:id=\"btnAddProductCategory\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
         assert btnReturnToCategory != null : "fx:id=\"btnReturnToCategory\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
@@ -110,6 +119,9 @@ public class AddProductsCategoryController {
         assert pnAddProductsCategoryFormBase != null : "fx:id=\"pnAddProductsCategoryFormBase\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
         assert tblInventoryProducts != null : "fx:id=\"tblInventoryProducts\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
         assert txtSearchInventoryProducts != null : "fx:id=\"txtSearchInventoryProducts\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
+
+        tblInventoryProducts.setEditable(true);
+        colSeletedtProduct.setEditable(true);
 
         configureProductTable();
         loadInventoryProducts();
@@ -169,16 +181,45 @@ public class AddProductsCategoryController {
                 }
             }
         });
+
+        colSeletedtProduct.setCellValueFactory(cellData -> {
+
+            Product product = cellData.getValue();
+            String productID = product.getProductID();
+
+            BooleanProperty selected = productSelection.computeIfAbsent(
+                    productID,
+                    id -> {
+                        SimpleBooleanProperty property = new SimpleBooleanProperty(false);
+
+                    property.addListener((observable, oldValue, newValue) -> {
+                        if (newValue) {
+                            selectedProducts.add(id);
+                        } else {
+                            selectedProducts.remove(id);
+                        }
+                    });
+
+                    return property;
+                }
+            );
+
+            return selected;
+        });
+
+        colSeletedtProduct.setCellFactory(
+                CheckBoxTableCell.forTableColumn(colSeletedtProduct)
+        );
     }
 
     private void loadInventoryProducts() {
 
         List<Product> products = productService.listProductsTable();
 
-        products.removeIf(product ->
-            product.getProductCategoryID().equals(category.getCategoryID())
+        products.removeIf(product
+                -> product.getProductCategoryID().equals(category.getCategoryID())
         );
-        
+
         filteredProducts = new FilteredList<>(
                 FXCollections.observableArrayList(products)
         );
@@ -188,12 +229,12 @@ public class AddProductsCategoryController {
 
     private void searchProducts() {
 
-    txtSearchInventoryProducts.textProperty().addListener((observable, oldValue, newValue) -> {
+        txtSearchInventoryProducts.textProperty().addListener((observable, oldValue, newValue) -> {
 
-        filteredProducts.setPredicate(product
-                -> product.matches(newValue.toLowerCase())
-        );
+            filteredProducts.setPredicate(product
+                    -> product.matches(newValue.toLowerCase())
+            );
 
-    });
-}
+        });
+    }
 }
