@@ -1,5 +1,6 @@
 package UI;
 
+import Model.Category;
 import Model.Product;
 import Service.ImageService;
 import Service.ProductService;
@@ -70,6 +71,7 @@ public class AddProductsCategoryController {
     @FXML
     private TextField txtSearchInventoryProducts;
 
+    private Category category;
     private final ProductService productService = new ProductService();
     private final ImageService imageService = new ImageService();
     private FilteredList<Product> filteredProducts;
@@ -91,6 +93,8 @@ public class AddProductsCategoryController {
 
     @FXML
     void initialize() {
+        category = CategoriesController.selectedCategoryCard;
+        
         assert apAddProductsCategory != null : "fx:id=\"apAddProductsCategory\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
         assert btnAddProductCategory != null : "fx:id=\"btnAddProductCategory\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
         assert btnReturnToCategory != null : "fx:id=\"btnReturnToCategory\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
@@ -171,6 +175,10 @@ public class AddProductsCategoryController {
 
         List<Product> products = productService.listProductsTable();
 
+        products.removeIf(product ->
+            product.getProductCategoryID().equals(category.getCategoryID())
+        );
+        
         filteredProducts = new FilteredList<>(
                 FXCollections.observableArrayList(products)
         );
