@@ -3,6 +3,8 @@ package UI;
 import Model.Product;
 import Service.ImageService;
 import Service.ProductService;
+import java.util.List;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -104,6 +106,7 @@ public class AddProductsCategoryController {
         assert txtSearchInventoryProducts != null : "fx:id=\"txtSearchInventoryProducts\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
 
         configureProductTable();
+        loadInventoryProducts();
     }
 
     private void configureProductTable() {
@@ -159,5 +162,14 @@ public class AddProductsCategoryController {
                 }
             }
         });
+    }
+
+    private void loadInventoryProducts() {
+
+        List<Product> products = productService.listProductsTable();
+
+        tblInventoryProducts.setItems(
+                FXCollections.observableArrayList(products)
+        );
     }
 }
