@@ -68,7 +68,7 @@ public class AddProductsCategoryController {
     }
 
     @FXML
-    void handleDeleteCategory(MouseEvent event) {
+    void handleAdd(MouseEvent event) {
 
     }
 
