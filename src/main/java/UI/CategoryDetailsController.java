@@ -1,6 +1,7 @@
 package UI;
 
 import Model.Category;
+import Service.ImageService;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -98,8 +99,8 @@ public class CategoryDetailsController {
 
     @FXML
     private TextField txtSearchProducts;
-    
-    private ImagePicker imagePicker;
+
+    private final ImageService imageService = new ImageService();
 
     @FXML
     void handleCategoryAddProduct(ActionEvent event) {
@@ -157,16 +158,13 @@ public class CategoryDetailsController {
 
         Category category = CategoriesController.selectedCategoryCard;
 
-        if (category == null) {
-            System.err.println("ERROR: No category was selected.");
-            return;
-        }
+        imgDetailsCategory.setImage(
+                imageService.load(
+                        category.getCategoryImageDirection(),
+                        200
+                )
+        );
 
-        if(category.getCategoryImageDirection() == null || category.getCategoryImageDirection() == ""){
-            imagePicker = new ImagePicker(imgDetailsCategory, "system/CategoryDefault.png");
-        }else{
-            imagePicker = new ImagePicker(imgDetailsCategory, category.getCategoryDescription());
-        }
         lblNameCategory.setText(category.getCategoryName());
 
         lblCategoryID.setText(category.getCategoryID());
