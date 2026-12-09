@@ -66,9 +66,6 @@ public class CategoryDetailsController {
     private TableColumn<Product, Integer> colProductStock;
 
     @FXML
-    private ImageView imgDeleteCategory;
-
-    @FXML
     private ImageView imgDetailsCategory;
 
     @FXML
@@ -112,11 +109,6 @@ public class CategoryDetailsController {
     void handleCategoryAddProduct(ActionEvent event) {
         BaseMenuController.navigateTo("/fxml/AddProductsCategory.fxml");
     }
-    
-    @FXML
-    void handleDeleteCategory(MouseEvent event) {
-
-    }
 
     @FXML
     void handleGoBack(ActionEvent event) {
@@ -135,7 +127,6 @@ public class CategoryDetailsController {
         assert colProductName != null : "fx:id=\"colProductName\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert colProductSale != null : "fx:id=\"colProductSale\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert colProductStock != null : "fx:id=\"colProductStock\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
-        assert imgDeleteCategory != null : "fx:id=\"imgDeleteCategory\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert imgDetailsCategory != null : "fx:id=\"imgDetailsCategory\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert lblCategoryID != null : "fx:id=\"lblCategoryID\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert lblCategoryStock != null : "fx:id=\"lblCategoryStock\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
