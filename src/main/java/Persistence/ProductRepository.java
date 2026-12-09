@@ -64,6 +64,51 @@ public class ProductRepository {
         return productslist;
     }
     
+    public List<Product> getProductsByCategoryId(String categoryID){
+        List<Product> productsList = new ArrayList<>();
+        
+        if(categoryID == null || categoryID.isBlank()){
+            return productsList;
+        }
+        
+        String sql = "SELECT * FROM reportes.v_product_details "
+                + "WHERE category_id = ?";
+        
+        ConnectionDB connector = new ConnectionDB();
+        
+        try (Connection conn = connector.establishConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            ps.setLong(1, Long.parseLong(categoryID));
+            
+            try(ResultSet rs = ps.executeQuery()){
+                
+                while(rs.next()){
+                    
+                    Product product = new Product();
+                    
+                    product.setProductID(rs.getString("product_id"));
+                    product.setProductCategoryID(rs.getString("category_id"));
+                    product.setProductBarcode(rs.getString("product_barcode"));
+                    product.setProductName(rs.getString("product_name"));
+                    product.setProductStock(rs.getInt("product_stock"));
+                    product.setProductStockAlert(rs.getInt("product_stock_alert"));
+                    product.setProductUnitMeasureID(rs.getLong("unit_measure_id"));
+                    product.setProductUnitMeasureName(rs.getString("unit_measure_name"));
+                    product.setProductDescription(rs.getString("product_description"));
+                    product.setProductImageDirection(rs.getString("product_image_path"));
+                    product.setProductPriceCost(rs.getDouble("product_price_cost"));
+                    product.setProductPriceSale(rs.getDouble("product_price_sale"));
+                    
+                    productsList.add(product);
+                }
+            }
+        } catch (SQLException | NumberFormatException e) {
+            System.err.println("ERROR retrieving category products: " + e.getMessage());
+        }
+        return productsList;
+    }
+    
     /**
      * Establish a connection to the database to insert the new product data.
      * 
