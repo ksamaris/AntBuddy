@@ -1,5 +1,7 @@
 package UI;
 
+import Model.Category;
+import Service.ImageService;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -69,6 +71,9 @@ public class CategoryDetailsController {
     private Label lblCategoryID;
 
     @FXML
+    private Label lblCategoryDescription;
+
+    @FXML
     private Label lblCategoryStock;
 
     @FXML
@@ -94,6 +99,8 @@ public class CategoryDetailsController {
 
     @FXML
     private TextField txtSearchProducts;
+
+    private final ImageService imageService = new ImageService();
 
     @FXML
     void handleCategoryAddProduct(ActionEvent event) {
@@ -141,6 +148,36 @@ public class CategoryDetailsController {
         assert tblCategoryProducts != null : "fx:id=\"tblCategoryProducts\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert txtSearchProducts != null : "fx:id=\"txtSearchProducts\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
 
+        loadCategoryDetails();
+    }
+
+    /**
+     * Loads the selected category information into the view.
+     */
+    private void loadCategoryDetails() {
+
+        Category category = CategoriesController.selectedCategoryCard;
+
+        imgDetailsCategory.setImage(
+                imageService.load(
+                        category.getCategoryImageDirection(),
+                        200
+                )
+        );
+
+        lblNameCategory.setText(category.getCategoryName());
+
+        lblCategoryID.setText(category.getCategoryID());
+
+        lblCategoryStock.setText(
+                String.valueOf(category.getCategoryStock())
+        );
+
+        lblCategoryDescription.setText(
+                category.getCategoryDescription() != null
+                ? category.getCategoryDescription()
+                : "No description available."
+        );
     }
 
 }

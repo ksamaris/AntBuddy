@@ -73,7 +73,7 @@
                   <Font name="Verdana Bold" size="11.0" />
                </font>
             </Label>
-            <Label alignment="TOP_LEFT" layoutX="183.0" layoutY="89.0" prefHeight="50.0" prefWidth="482.0" text="--" textFill="#744a1e" wrapText="true">
+            <Label fx:id="lblCategoryDescription" alignment="TOP_LEFT" layoutX="183.0" layoutY="89.0" prefHeight="50.0" prefWidth="482.0" text="--" textFill="#744a1e" wrapText="true">
                <font>
                   <Font name="Verdana Bold" size="9.0" />
                </font>
