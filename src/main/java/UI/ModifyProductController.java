@@ -120,6 +120,8 @@ public class ModifyProductController {
     private CategoryService categoryService = new CategoryService();
     private UnitMeasureService unitMeasureService = new UnitMeasureService();
     private ImagePicker imagePicker;
+    private String productID;
+    private String productImagePath;
 
     @FXML
     void handleChooseImage(ActionEvent event) {
@@ -128,7 +130,45 @@ public class ModifyProductController {
 
     @FXML
     void handleSave(ActionEvent event) {
-        
+        try {
+            Product product = new Product();
+            product.setProductID(productID);
+            product.setProductImageDirection(productImagePath);
+
+            if (cmbModifyProductCategory.getValue() == null) {
+                product.setProductCategoryID("");
+            } else {
+                product.setProductCategoryID(cmbModifyProductCategory.getValue().getCategoryID());
+            }
+
+            if (cmbModifyProductUnitMeasure.getValue() == null) {
+                new Alert(Alert.AlertType.WARNING, "You must select a unit of measure").show();
+                return;
+            }
+            product.setProductUnitMeasureID(cmbModifyProductUnitMeasure.getValue().getUnitMeasureID());
+
+            product.setProductBarcode(txtModifyProductBarcode.getText().trim());
+            product.setProductName(txtModifyProductName.getText().trim());
+            product.setProductStock(Integer.parseInt(txtModifyProductStock.getText().trim()));
+            product.setProductStockAlert(Integer.parseInt(txtModifyProductStockAlert.getText().trim()));
+            product.setProductDescription(taModifyProductDescription.getText().trim());
+            product.setProductPriceCost(Double.parseDouble(txtModifyProductPriceCost.getText().trim()));
+            product.setProductPriceSale(Double.parseDouble(txtModifyProductPriceSale.getText().trim()));
+
+            String message = productService.updateProduct(product);
+            new Alert(Alert.AlertType.INFORMATION, message).show();
+            if (message.equals("Product successfully updated")) {
+                InventoryController.selectedProduct = null;
+                BaseMenuController.navigateTo("/fxml/Inventory.fxml");
+            }
+        } catch (NumberFormatException e) {
+            new Alert(Alert.AlertType.WARNING, "Prices and stock must be numbers").show();
+        }
+    }
+
+    @FXML
+    void handleModifyCancel(ActionEvent event) {
+        BaseMenuController.navigateTo("/fxml/Inventory.fxml");
     }
 
     @FXML
@@ -164,6 +204,9 @@ public class ModifyProductController {
 
         loadCategories();
         loadUnitMeasures();
+        if (InventoryController.selectedProduct != null) {
+            setProduct(InventoryController.selectedProduct);
+        }
     }
 
     private void loadCategories() {
@@ -179,6 +222,14 @@ public class ModifyProductController {
     }
 
     public void setProduct(Product p) {
+        productID = p.getProductID();
+        productImagePath = p.getProductImageDirection();
+
+        if (productImagePath == null || productImagePath.isEmpty()) {
+            imagePicker = new ImagePicker(imgModifyProductImage, "system/Product.png");
+        } else {
+            imagePicker = new ImagePicker(imgModifyProductImage, productImagePath);
+        }
         txtModifyProductBarcode.setText(p.getProductBarcode());
         txtModifyProductBarcode.setEditable(false);
         txtModifyProductName.setText(p.getProductName());

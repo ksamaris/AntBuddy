@@ -58,30 +58,29 @@ public class AddCategoryController {
 
     @FXML
     private TextField txtCategoryName;
+    
+    private CategoryService categoryService = new CategoryService();
+    private ImagePicker imagePicker;
 
     @FXML
     void handleAddCategoryCancel(ActionEvent event) {
         BaseMenuController.navigateTo("/fxml/Categories.fxml");
     }
+    
+    @FXML
+    void handleChooseImageCategory(ActionEvent event) {
+        imagePicker.chooseImage(btnCategoryChooseImage.getScene().getWindow());
+    }
 
     @FXML
     void handleCategorySave(ActionEvent event) {
-        
-        String categoryId = txtCategoryID.getText().trim();
-        String categoryName = txtCategoryName.getText().trim();
-        String categoryDescription = taCategoryDescription.getText().trim();
-
-        if (categoryName.isEmpty()) {
-            new Alert(Alert.AlertType.WARNING, "Category name is required").show();
-            return;
-        }
-
         try {
             Category category = new Category();
-            category.setCategoryID(categoryId);
-            category.setCategoryName(categoryName);
-            category.setCategoryDescription(categoryDescription);
-
+            
+            category.setCategoryName(txtCategoryName.getText().trim());
+            category.setCategoryDescription(taCategoryDescription.getText().trim());
+            
+            String message = categoryService.saveCategory(category, imagePicker.getSelected());
             BaseMenuController.navigateTo("/fxml/Categories.fxml");
         } catch (Exception e) {
             e.printStackTrace();
@@ -103,7 +102,8 @@ public class AddCategoryController {
         assert taCategoryDescription != null : "fx:id=\"taCategoryDescription\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert txtCategoryID != null : "fx:id=\"txtCategoryID\" was not injected: check your FXML file 'AddCategory.fxml'.";
         assert txtCategoryName != null : "fx:id=\"txtCategoryName\" was not injected: check your FXML file 'AddCategory.fxml'.";
-
+        
+        imagePicker = new ImagePicker(imgCategory, "system/AddImage.png");
     }
 
 }

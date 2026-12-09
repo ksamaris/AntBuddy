@@ -23,7 +23,7 @@ import javafx.scene.layout.Pane;
  * @author kevin
  */
 public class AddProductController {
-    
+
     @FXML
     private AnchorPane apAddProductBase;
 
@@ -38,7 +38,7 @@ public class AddProductController {
 
     @FXML
     private ComboBox<Category> cmbProductCategory;
-    
+
     @FXML
     private ComboBox<UnitMeasure> cmbProductUnitMeasure;
 
@@ -104,37 +104,37 @@ public class AddProductController {
 
     @FXML
     private TextField txtProductStockAlert;
-    
+
     @FXML
     private TextField txtProductID;
-    
+
     private final ProductService productService = new ProductService();
     private CategoryService categoryService = new CategoryService();
     private UnitMeasureService unitMeasureService = new UnitMeasureService();
     private ImagePicker imagePicker;
-    
+
     @FXML
     void handleChooseImage(ActionEvent event) {
         imagePicker.chooseImage(btnAddProductChooseImage.getScene().getWindow());
     }
-    
+
     @FXML
     void handleSave(ActionEvent event) {
         try {
             Product product = new Product();
-            
+
             if (cmbProductCategory.getValue() == null) {
                 product.setProductCategoryID("");
-            }else{
+            } else {
                 product.setProductCategoryID(cmbProductCategory.getValue().getCategoryID());
             }
-            
+
             if (cmbProductUnitMeasure.getValue() == null) {
                 new Alert(Alert.AlertType.WARNING, "You must select a unit of measure").show();
                 return;
             }
             product.setProductUnitMeasureID(cmbProductUnitMeasure.getValue().getUnitMeasureID());
-            
+
             product.setProductBarcode(txtProductBarcode.getText().trim());
             product.setProductName(txtProductName.getText().trim());
             product.setProductStock(Integer.parseInt(txtProductStock.getText().trim()));
@@ -142,13 +142,18 @@ public class AddProductController {
             product.setProductDescription(taProductDescription.getText().trim());
             product.setProductPriceCost(Double.parseDouble(txtProductPriceCost.getText().trim()));
             product.setProductPriceSale(Double.parseDouble(txtProductPriceSale.getText().trim()));
-        
+
             String message = productService.saveProduct(product, imagePicker.getSelected());
             new Alert(Alert.AlertType.INFORMATION, message).show();
         } catch (Exception e) {
             new Alert(Alert.AlertType.WARNING, "Prices and stock must be numbers").show();
         }
-        
+
+    }
+
+    @FXML
+    void handleAddCancel(ActionEvent event) {
+        BaseMenuController.navigateTo("/fxml/Inventory.fxml");
     }
 
     @FXML
@@ -179,18 +184,19 @@ public class AddProductController {
         assert txtProductPriceSale != null : "fx:id=\"txtProductPriceSale\" was not injected: check your FXML file 'AddProduct.fxml'.";
         assert txtProductStock != null : "fx:id=\"txtProductStock\" was not injected: check your FXML file 'AddProduct.fxml'.";
         assert txtProductStockAlert != null : "fx:id=\"txtProductStockAlert\" was not injected: check your FXML file 'AddProduct.fxml'.";
-        
-        imagePicker = new ImagePicker(imgProductImage, "system/AddImage.jpeg");
+
+        imagePicker = new ImagePicker(imgProductImage, "system/AddImage.png");
         loadCategories();
         loadUnitMeasures();
     }
-    
-    private void loadCategories(){
+
+    private void loadCategories() {
         for (Category category : categoryService.listProductsTable()) {
             cmbProductCategory.getItems().add(category);
         }
     }
-    private void loadUnitMeasures(){
+
+    private void loadUnitMeasures() {
         for (UnitMeasure unitMeasure : unitMeasureService.uistUnitMeasures()) {
             cmbProductUnitMeasure.getItems().add(unitMeasure);
         }

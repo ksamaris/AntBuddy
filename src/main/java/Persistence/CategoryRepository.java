@@ -26,7 +26,10 @@ public class CategoryRepository {
 
         ConnectionDB objcon = new ConnectionDB();
 
-        String sql = "SELECT * FROM app.category;";
+        String sql = "SELECT category_id, category_name, "
+                + "category_stock, category_description, "
+                + "category_image_path "
+                + "FROM app.category;";
 
         List<Category> categorieslist = new ArrayList<>();
 
@@ -36,14 +39,23 @@ public class CategoryRepository {
 
                 Category category = new Category();
 
-                category.setCategoryID(rs.getString(1));
-                category.setCategoryName(rs.getString(2));
+                category.setCategoryID(rs.getString("category_id"));
+                category.setCategoryName(rs.getString("category_name"));
+                category.setCategoryStock(rs.getInt("category_stock"));
+
+                category.setCategoryDescription(
+                        rs.getString("category_description")
+                );
+
+                category.setCategoryImageDirection(
+                        rs.getString("category_image_path")
+                );
 
                 categorieslist.add(category);
             }
 
         } catch (SQLException e) {
-            System.err.println("ERROR : " + e.toString());
+            System.err.println("ERROR loading categories: " + e.getMessage());
         }
 
         return categorieslist;
@@ -57,21 +69,55 @@ public class CategoryRepository {
      */
     public boolean insertCategory(Category c) {
         String sql = "INSERT INTO app.category "
-                + "(category_id, category_name, category_stock, "
-                + "category_description, category_image_path) "
-                + "VALUES (?, ?, ?, ?, ?)";
+                + "(category_name, category_stock, category_description, category_image_path) "
+                + "VALUES (?, ?, ?, ?)";
 
         try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, c.getCategoryID());
-            ps.setString(2, c.getCategoryName());
-            ps.setInt(3, c.getCategoryStock());
-            ps.setString(4, c.getCategoryDescription());
-            ps.setString(5, c.getCategoryImageDirection());
+            ps.setString(1, c.getCategoryName());
+            ps.setInt(2, c.getCategoryStock());
+            ps.setString(3, c.getCategoryDescription());
+            ps.setString(4, c.getCategoryImageDirection());
 
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
+            System.err.println("ERROR: " + e);
+            return false;
+        }
+    }
+
+    public boolean updateCategory(Category c) {
+        String sql = "UPDATE app.category SET "
+                + "category_name = ?, category_stock = ?, "
+                + "category_description = ?, category_image_path = ? "
+                + "WHERE category_id = ?";
+
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, c.getCategoryName());
+            ps.setInt(2, c.getCategoryStock());
+            ps.setString(3, c.getCategoryDescription());
+            ps.setString(4, c.getCategoryImageDirection());
+            ps.setLong(5, Long.parseLong(c.getCategoryID()));
+
+            return ps.executeUpdate() > 0;
+
+        } catch (Exception e) {
+            System.err.println("ERROR: " + e);
+            return false;
+        }
+    }
+
+    public boolean deleteCategory(String categoryID) {
+        String sql = "DELETE FROM app.category WHERE category_id = ?";
+
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, Long.parseLong(categoryID));
+            return ps.executeUpdate() > 0;
+
+        } catch (Exception e) {
             System.err.println("ERROR: " + e);
             return false;
         }
