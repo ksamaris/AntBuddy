@@ -42,9 +42,6 @@ public class CategoryDetailsController {
     private Button btnCategoryAddProduct;
 
     @FXML
-    private Button btnCategoryDeleteProduct;
-
-    @FXML
     private Button btnGoBack;
 
     @FXML
@@ -115,12 +112,7 @@ public class CategoryDetailsController {
     void handleCategoryAddProduct(ActionEvent event) {
         BaseMenuController.navigateTo("/fxml/AddProductsCategory.fxml");
     }
-
-    @FXML
-    void handleCategoryDeleteProduct(ActionEvent event) {
-
-    }
-
+    
     @FXML
     void handleDeleteCategory(MouseEvent event) {
 
@@ -135,7 +127,6 @@ public class CategoryDetailsController {
     void initialize() {
         assert apCategoryDetails != null : "fx:id=\"apCategoryDetails\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert btnCategoryAddProduct != null : "fx:id=\"btnCategoryAddProduct\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
-        assert btnCategoryDeleteProduct != null : "fx:id=\"btnCategoryDeleteProduct\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert btnGoBack != null : "fx:id=\"btnGoBack\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert colProductBarcode != null : "fx:id=\"colProductBarcode\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
         assert colProductCost != null : "fx:id=\"colProductCost\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
