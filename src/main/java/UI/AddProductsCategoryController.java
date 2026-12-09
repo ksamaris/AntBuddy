@@ -122,7 +122,7 @@ public class AddProductsCategoryController {
 
     @FXML
     void handleGoBack(ActionEvent event) {
-
+        BaseMenuController.navigateTo("/fxml/CategoryDetails.fxml");
     }
 
     @FXML
