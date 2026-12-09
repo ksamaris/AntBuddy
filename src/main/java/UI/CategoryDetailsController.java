@@ -3,8 +3,11 @@ package UI;
 import Model.Category;
 import Model.Product;
 import Service.ImageService;
+import Service.ProductService;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -103,6 +106,7 @@ public class CategoryDetailsController {
     private TextField txtSearchProducts;
 
     private final ImageService imageService = new ImageService();
+    private ProductService productService = new ProductService();
 
     @FXML
     void handleCategoryAddProduct(ActionEvent event) {
@@ -152,6 +156,7 @@ public class CategoryDetailsController {
 
         loadCategoryDetails();
         configureProductTable();
+        loadCategoryProducts();
     }
 
     /**
@@ -202,6 +207,24 @@ public class CategoryDetailsController {
         );
         colProductStock.setCellValueFactory(
                 new PropertyValueFactory<>("productStock")
+        );
+    }
+
+    private void loadCategoryProducts() {
+
+        Category category = CategoriesController.selectedCategoryCard;
+
+        if (category == null) {
+            System.err.println("ERROR: No category was selected.");
+            return;
+        }
+
+        List<Product> products = productService.getProductsByCategoryId(
+                category.getCategoryID()
+        );
+
+        tblCategoryProducts.setItems(
+                FXCollections.observableArrayList(products)
         );
     }
 
