@@ -12,6 +12,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -208,6 +209,34 @@ public class CategoryDetailsController {
         colProductStock.setCellValueFactory(
                 new PropertyValueFactory<>("productStock")
         );
+
+        colProductID1.setCellValueFactory(
+                new PropertyValueFactory<>("productImageDirection")
+        );
+
+        colProductID1.setCellFactory(column -> new TableCell<Product, String>() {
+
+            private final ImageView imageView = new ImageView();
+
+            {
+                imageView.setFitWidth(50);
+                imageView.setFitHeight(50);
+                imageView.setPreserveRatio(true);
+            }
+
+            @Override
+            protected void updateItem(String imagePath, boolean empty) {
+                super.updateItem(imagePath, empty);
+
+                if (empty) {
+                    imageView.setImage(null);
+                    setGraphic(null);
+                } else {
+                    imageView.setImage(imageService.load(imagePath, 50));
+                    setGraphic(imageView);
+                }
+            }
+        });
     }
 
     private void loadCategoryProducts() {
