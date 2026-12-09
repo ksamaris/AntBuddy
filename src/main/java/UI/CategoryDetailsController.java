@@ -1,6 +1,7 @@
 package UI;
 
 import Model.Category;
+import Model.Product;
 import Service.ImageService;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -11,6 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -41,25 +43,25 @@ public class CategoryDetailsController {
     private Button btnGoBack;
 
     @FXML
-    private TableColumn<?, ?> colProductBarcode;
+    private TableColumn<Product, String> colProductBarcode;
 
     @FXML
-    private TableColumn<?, ?> colProductCost;
+    private TableColumn<Product, Double> colProductCost;
 
     @FXML
-    private TableColumn<?, ?> colProductID;
+    private TableColumn<Product, String> colProductID;
 
     @FXML
-    private TableColumn<?, ?> colProductID1;
+    private TableColumn<Product, String> colProductID1;
 
     @FXML
-    private TableColumn<?, ?> colProductName;
+    private TableColumn<Product, String> colProductName;
 
     @FXML
-    private TableColumn<?, ?> colProductSale;
+    private TableColumn<Product, Double> colProductSale;
 
     @FXML
-    private TableColumn<?, ?> colProductStock;
+    private TableColumn<Product, Integer> colProductStock;
 
     @FXML
     private ImageView imgDeleteCategory;
@@ -95,7 +97,7 @@ public class CategoryDetailsController {
     private Pane pnDetailsCategoryBase;
 
     @FXML
-    private TableView<?> tblCategoryProducts;
+    private TableView<Product> tblCategoryProducts;
 
     @FXML
     private TextField txtSearchProducts;
@@ -149,6 +151,7 @@ public class CategoryDetailsController {
         assert txtSearchProducts != null : "fx:id=\"txtSearchProducts\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
 
         loadCategoryDetails();
+        configureProductTable();
     }
 
     /**
@@ -177,6 +180,28 @@ public class CategoryDetailsController {
                 category.getCategoryDescription() != null
                 ? category.getCategoryDescription()
                 : "No description available."
+        );
+    }
+
+    private void configureProductTable() {
+
+        colProductID.setCellValueFactory(
+                new PropertyValueFactory<>("productID")
+        );
+        colProductBarcode.setCellValueFactory(
+                new PropertyValueFactory<>("productBarcode")
+        );
+        colProductName.setCellValueFactory(
+                new PropertyValueFactory<>("productName")
+        );
+        colProductCost.setCellValueFactory(
+                new PropertyValueFactory<>("productPriceCost")
+        );
+        colProductSale.setCellValueFactory(
+                new PropertyValueFactory<>("productPriceSale")
+        );
+        colProductStock.setCellValueFactory(
+                new PropertyValueFactory<>("productStock")
         );
     }
 
