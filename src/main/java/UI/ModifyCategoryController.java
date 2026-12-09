@@ -1,5 +1,7 @@
 package UI;
 
+import Model.Category;
+import Service.CategoryService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -44,10 +46,16 @@ public class ModifyCategoryController {
 
     @FXML
     private TextField txtModifyCategoryName;
+    
+    private CategoryService categoryService = new CategoryService();
+    private ImagePicker imagePicker;
+    private String categoryID;
+    private String categoryImagePath;
+
 
     @FXML
     void handleAddCategoryCancel(ActionEvent event) {
-
+        
     }
 
     @FXML
@@ -73,7 +81,22 @@ public class ModifyCategoryController {
         assert taModifyCategoryDescription != null : "fx:id=\"taModifyCategoryDescription\" was not injected: check your FXML file 'ModifyCategory.fxml'.";
         assert txtModifyCategoryName != null : "fx:id=\"txtModifyCategoryName\" was not injected: check your FXML file 'ModifyCategory.fxml'.";
 
+        if (CategoriesController.selectedCategoryCard != null) {
+            setCategoryData(CategoriesController.selectedCategoryCard);
+        }
     }
+        
+    public void setCategoryData(Category c) {
+        categoryID = c.getCategoryID();
+        categoryImagePath = c.getCategoryImageDirection();
 
+        if (categoryImagePath == null || categoryImagePath.isEmpty()) {
+            imagePicker = new ImagePicker(imgModifyCategory, "system/CategoryDefault.png");
+        } else {
+            imagePicker = new ImagePicker(imgModifyCategory, categoryImagePath);
+        }
+        txtModifyCategoryName.setText(c.getCategoryName());
+        taModifyCategoryDescription.setText(c.getCategoryDescription());
+    }
 }
 
