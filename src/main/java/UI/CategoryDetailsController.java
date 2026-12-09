@@ -8,6 +8,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -108,6 +109,7 @@ public class CategoryDetailsController {
 
     private final ImageService imageService = new ImageService();
     private ProductService productService = new ProductService();
+    private FilteredList<Product> filteredProducts;
 
     @FXML
     void handleCategoryAddProduct(ActionEvent event) {
@@ -158,6 +160,7 @@ public class CategoryDetailsController {
         loadCategoryDetails();
         configureProductTable();
         loadCategoryProducts();
+        configureProductSearch();
     }
 
     /**
@@ -252,9 +255,24 @@ public class CategoryDetailsController {
                 category.getCategoryID()
         );
 
-        tblCategoryProducts.setItems(
-                FXCollections.observableArrayList(products)
+        filteredProducts = new FilteredList<>(
+                FXCollections.observableArrayList(products),
+                product -> true
         );
+
+        tblCategoryProducts.setItems(filteredProducts);
+    }
+
+    private void configureProductSearch() {
+        txtSearchProducts.textProperty().addListener((observable, oldValue, newValue) -> {
+
+            filteredProducts.setPredicate(product
+                    -> product.getProductName().toLowerCase().contains(newValue.toLowerCase())
+                    || product.getProductBarcode().contains(newValue)
+                    || product.getProductID().contains(newValue)
+            );
+
+        });
     }
 
 }
