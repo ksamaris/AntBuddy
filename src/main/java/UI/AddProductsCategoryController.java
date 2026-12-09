@@ -15,6 +15,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -87,7 +89,30 @@ public class AddProductsCategoryController {
 
     @FXML
     void handleAddProductCategory(ActionEvent event) {
+        if (category == null) {
+            System.out.println("ERROR: No category selected.");
+            return;
+        }
 
+        if (selectedProducts.isEmpty()) {
+            System.out.println("WARNING: You must select at least one product.");
+            return;
+        }
+
+        String result = productService.assignProductsToCategory(
+                selectedProducts,
+                category.getCategoryID()
+        );
+
+        System.out.println(result);
+
+        if (result.equals("Products successfully assigned to category")) {
+            System.out.println("SUCCESS: Products assigned successfully.");
+
+            BaseMenuController.navigateTo("/fxml/CategoryDetails.fxml");
+        } else {
+            System.out.println("ERROR: Could not assign products to category.");
+        }
     }
 
     @FXML
@@ -192,16 +217,16 @@ public class AddProductsCategoryController {
                     id -> {
                         SimpleBooleanProperty property = new SimpleBooleanProperty(false);
 
-                    property.addListener((observable, oldValue, newValue) -> {
-                        if (newValue) {
-                            selectedProducts.add(id);
-                        } else {
-                            selectedProducts.remove(id);
-                        }
-                    });
+                        property.addListener((observable, oldValue, newValue) -> {
+                            if (newValue) {
+                                selectedProducts.add(id);
+                            } else {
+                                selectedProducts.remove(id);
+                            }
+                        });
 
-                    return property;
-                }
+                        return property;
+                    }
             );
 
             return selected;
