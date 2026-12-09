@@ -25,6 +25,10 @@ public class ProductService {
         return productrepository.getProducts();
     }
     
+    public List<Product> getProductsByCategoryId(String categoryID) {
+        return productrepository.getProductsByCategoryId(categoryID);
+    }
+    
     /**
      * Validates whether the product has been registered with all fields filled in correctly so that they can be saved.
      * 
