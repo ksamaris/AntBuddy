@@ -5,6 +5,7 @@ import Persistence.ProductRepository;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Set;
 
 /**
  *
@@ -113,6 +114,19 @@ public class ProductService {
         }
     
         return "The product could not be deleted";
+    }
+    
+    public String assignProductsToCategory(Set<String> productIDs, String categoryID) {
+
+        if (productIDs == null || productIDs.isEmpty()) {
+            return "You must select at least one product";
+        }
+
+        if (productrepository.assignProductsToCategory(productIDs, categoryID)) {
+            return "Products successfully assigned to category";
+        }
+
+        return "The products could not be assigned to category";
     }
 
     /**
