@@ -1,11 +1,16 @@
 package UI;
 
+import Model.Product;
+import Service.ImageService;
+import Service.ProductService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -27,28 +32,28 @@ public class AddProductsCategoryController {
     private Button btnReturnToCategory;
 
     @FXML
-    private TableColumn<?, ?> colProductBarcode;
+    private TableColumn<Product, String> colProductBarcode;
 
     @FXML
-    private TableColumn<?, ?> colProductCost;
+    private TableColumn<Product, Double> colProductCost;
 
     @FXML
-    private TableColumn<?, ?> colProductID;
+    private TableColumn<Product, String> colProductID;
 
     @FXML
-    private TableColumn<?, ?> colProductID1;
+    private TableColumn<Product, String> colProductID1;
 
     @FXML
-    private TableColumn<?, ?> colProductName;
+    private TableColumn<Product, String> colProductName;
 
     @FXML
-    private TableColumn<?, ?> colProductSale;
+    private TableColumn<Product, Double> colProductSale;
 
     @FXML
-    private TableColumn<?, ?> colProductStock;
+    private TableColumn<Product, Integer> colProductStock;
 
     @FXML
-    private TableColumn<?, ?> colSeletedtProduct;
+    private TableColumn<Product, Boolean> colSeletedtProduct;
 
     @FXML
     private ImageView imgDeleteCategory;
@@ -57,10 +62,13 @@ public class AddProductsCategoryController {
     private Pane pnAddProductsCategoryFormBase;
 
     @FXML
-    private TableView<?> tblInventoryProducts;
+    private TableView<Product> tblInventoryProducts;
 
     @FXML
     private TextField txtSearchInventoryProducts;
+
+    private final ProductService productService = new ProductService();
+    private final ImageService imageService = new ImageService();
 
     @FXML
     void handleAddProductCategory(ActionEvent event) {
@@ -95,6 +103,61 @@ public class AddProductsCategoryController {
         assert tblInventoryProducts != null : "fx:id=\"tblInventoryProducts\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
         assert txtSearchInventoryProducts != null : "fx:id=\"txtSearchInventoryProducts\" was not injected: check your FXML file 'AddProductsCategory.fxml'.";
 
+        configureProductTable();
     }
 
+    private void configureProductTable() {
+
+        colProductID.setCellValueFactory(
+                new PropertyValueFactory<>("productID")
+        );
+
+        colProductBarcode.setCellValueFactory(
+                new PropertyValueFactory<>("productBarcode")
+        );
+
+        colProductName.setCellValueFactory(
+                new PropertyValueFactory<>("productName")
+        );
+
+        colProductCost.setCellValueFactory(
+                new PropertyValueFactory<>("productPriceCost")
+        );
+
+        colProductSale.setCellValueFactory(
+                new PropertyValueFactory<>("productPriceSale")
+        );
+
+        colProductStock.setCellValueFactory(
+                new PropertyValueFactory<>("productStock")
+        );
+
+        colProductID1.setCellValueFactory(
+                new PropertyValueFactory<>("productImageDirection")
+        );
+
+        colProductID1.setCellFactory(column -> new TableCell<Product, String>() {
+
+            private final ImageView imageView = new ImageView();
+
+            {
+                imageView.setFitWidth(50);
+                imageView.setFitHeight(50);
+                imageView.setPreserveRatio(true);
+            }
+
+            @Override
+            protected void updateItem(String imagePath, boolean empty) {
+
+                super.updateItem(imagePath, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    imageView.setImage(imageService.load(imagePath, 50));
+                    setGraphic(imageView);
+                }
+            }
+        });
+    }
 }
