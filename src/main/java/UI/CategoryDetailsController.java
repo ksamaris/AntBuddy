@@ -1,16 +1,23 @@
 package UI;
 
 import Model.Category;
+import Model.Product;
 import Service.ImageService;
+import Service.ProductService;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -41,25 +48,25 @@ public class CategoryDetailsController {
     private Button btnGoBack;
 
     @FXML
-    private TableColumn<?, ?> colProductBarcode;
+    private TableColumn<Product, String> colProductBarcode;
 
     @FXML
-    private TableColumn<?, ?> colProductCost;
+    private TableColumn<Product, Double> colProductCost;
 
     @FXML
-    private TableColumn<?, ?> colProductID;
+    private TableColumn<Product, String> colProductID;
 
     @FXML
-    private TableColumn<?, ?> colProductID1;
+    private TableColumn<Product, String> colProductID1;
 
     @FXML
-    private TableColumn<?, ?> colProductName;
+    private TableColumn<Product, String> colProductName;
 
     @FXML
-    private TableColumn<?, ?> colProductSale;
+    private TableColumn<Product, Double> colProductSale;
 
     @FXML
-    private TableColumn<?, ?> colProductStock;
+    private TableColumn<Product, Integer> colProductStock;
 
     @FXML
     private ImageView imgDeleteCategory;
@@ -95,16 +102,18 @@ public class CategoryDetailsController {
     private Pane pnDetailsCategoryBase;
 
     @FXML
-    private TableView<?> tblCategoryProducts;
+    private TableView<Product> tblCategoryProducts;
 
     @FXML
     private TextField txtSearchProducts;
 
     private final ImageService imageService = new ImageService();
+    private ProductService productService = new ProductService();
+    private FilteredList<Product> filteredProducts;
 
     @FXML
     void handleCategoryAddProduct(ActionEvent event) {
-
+        BaseMenuController.navigateTo("/fxml/AddProductsCategory.fxml");
     }
 
     @FXML
@@ -149,6 +158,9 @@ public class CategoryDetailsController {
         assert txtSearchProducts != null : "fx:id=\"txtSearchProducts\" was not injected: check your FXML file 'CategoryDetails.fxml'.";
 
         loadCategoryDetails();
+        configureProductTable();
+        loadCategoryProducts();
+        configureProductSearch();
     }
 
     /**
@@ -178,6 +190,89 @@ public class CategoryDetailsController {
                 ? category.getCategoryDescription()
                 : "No description available."
         );
+    }
+
+    private void configureProductTable() {
+
+        colProductID.setCellValueFactory(
+                new PropertyValueFactory<>("productID")
+        );
+        colProductBarcode.setCellValueFactory(
+                new PropertyValueFactory<>("productBarcode")
+        );
+        colProductName.setCellValueFactory(
+                new PropertyValueFactory<>("productName")
+        );
+        colProductCost.setCellValueFactory(
+                new PropertyValueFactory<>("productPriceCost")
+        );
+        colProductSale.setCellValueFactory(
+                new PropertyValueFactory<>("productPriceSale")
+        );
+        colProductStock.setCellValueFactory(
+                new PropertyValueFactory<>("productStock")
+        );
+
+        colProductID1.setCellValueFactory(
+                new PropertyValueFactory<>("productImageDirection")
+        );
+
+        colProductID1.setCellFactory(column -> new TableCell<Product, String>() {
+
+            private final ImageView imageView = new ImageView();
+
+            {
+                imageView.setFitWidth(50);
+                imageView.setFitHeight(50);
+                imageView.setPreserveRatio(true);
+            }
+
+            @Override
+            protected void updateItem(String imagePath, boolean empty) {
+                super.updateItem(imagePath, empty);
+
+                if (empty) {
+                    imageView.setImage(null);
+                    setGraphic(null);
+                } else {
+                    imageView.setImage(imageService.load(imagePath, 50));
+                    setGraphic(imageView);
+                }
+            }
+        });
+    }
+
+    private void loadCategoryProducts() {
+
+        Category category = CategoriesController.selectedCategoryCard;
+
+        if (category == null) {
+            System.err.println("ERROR: No category was selected.");
+            return;
+        }
+
+        List<Product> products = productService.getProductsByCategoryId(
+                category.getCategoryID()
+        );
+
+        filteredProducts = new FilteredList<>(
+                FXCollections.observableArrayList(products),
+                product -> true
+        );
+
+        tblCategoryProducts.setItems(filteredProducts);
+    }
+
+    private void configureProductSearch() {
+        txtSearchProducts.textProperty().addListener((observable, oldValue, newValue) -> {
+
+            filteredProducts.setPredicate(product
+                    -> product.getProductName().toLowerCase().contains(newValue.toLowerCase())
+                    || product.getProductBarcode().contains(newValue)
+                    || product.getProductID().contains(newValue)
+            );
+
+        });
     }
 
 }
