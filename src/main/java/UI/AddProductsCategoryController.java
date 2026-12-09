@@ -5,6 +5,7 @@ import Service.ImageService;
 import Service.ProductService;
 import java.util.List;
 import javafx.collections.FXCollections;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -71,6 +72,7 @@ public class AddProductsCategoryController {
 
     private final ProductService productService = new ProductService();
     private final ImageService imageService = new ImageService();
+    private FilteredList<Product> filteredProducts;
 
     @FXML
     void handleAddProductCategory(ActionEvent event) {
@@ -107,6 +109,7 @@ public class AddProductsCategoryController {
 
         configureProductTable();
         loadInventoryProducts();
+        searchProducts();
     }
 
     private void configureProductTable() {
@@ -168,8 +171,21 @@ public class AddProductsCategoryController {
 
         List<Product> products = productService.listProductsTable();
 
-        tblInventoryProducts.setItems(
+        filteredProducts = new FilteredList<>(
                 FXCollections.observableArrayList(products)
         );
+
+        tblInventoryProducts.setItems(filteredProducts);
     }
+
+    private void searchProducts() {
+
+    txtSearchInventoryProducts.textProperty().addListener((observable, oldValue, newValue) -> {
+
+        filteredProducts.setPredicate(product
+                -> product.matches(newValue.toLowerCase())
+        );
+
+    });
+}
 }
