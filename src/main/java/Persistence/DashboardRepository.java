@@ -107,9 +107,7 @@ public class DashboardRepository {
 
         String sql = "SELECT * FROM reportes.v_sales_payment_percentage";
 
-        try (Connection conn = new ConnectionDB().establishConnection(); 
-                PreparedStatement ps = conn.prepareStatement(sql); 
-                ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 paymentMethods.put(
@@ -123,5 +121,29 @@ public class DashboardRepository {
         }
 
         return paymentMethods;
+    }
+
+    public Map<LocalDate, Long> getMovementQuantityByDay() {
+
+        Map<LocalDate, Long> movements = new LinkedHashMap<>();
+
+        String sql = "SELECT * FROM reportes.fn_movement_quantity_by_day()";
+
+        try (Connection conn = new ConnectionDB().establishConnection(); 
+                PreparedStatement ps = conn.prepareStatement(sql); 
+                ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                LocalDate date = rs.getDate("movement_day").toLocalDate();
+                long quantity = rs.getLong("total_quantity");
+
+                movements.put(date, quantity);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("ERROR retrieving movement quantity: " + e.getMessage());
+        }
+
+        return movements;
     }
 }
