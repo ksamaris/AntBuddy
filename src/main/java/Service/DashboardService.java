@@ -38,4 +38,8 @@ public class DashboardService {
     public Map<LocalDate, BigDecimal> getSalesLast7Days() {
         return dashboardRepository.getSalesLast7Days();
     }
+
+    public Map<String, BigDecimal> getSalesPaymentPercentage() {
+        return dashboardRepository.getSalesPaymentPercentage();
+    }
 }
