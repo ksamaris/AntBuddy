@@ -19,5 +19,8 @@ public class DashboardService {
     public List<Product> getLowStockProducts() {
         return dashboardRepository.getLowStockProducts();
     }
-}
 
+    public int getTotalStock() {
+        return dashboardRepository.getTotalStock();
+    }
+}
