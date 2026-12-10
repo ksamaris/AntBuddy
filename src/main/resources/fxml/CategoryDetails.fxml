@@ -79,7 +79,7 @@
             </Label>
             <HBox layoutX="38.0" layoutY="186.0" prefHeight="39.0" prefWidth="625.0" spacing="25.0">
                <children>
-                  <TextField fx:id="txtSearchProducts" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="39.0" prefWidth="336.0" promptText="Search for products in category..." style="-fx-border-radius: 35; -fx-background-radius: 35; -fx-pref-height: 50; -fx-background-color: #FCF6DB; -fx-border-color: #CCAE8F; -fx-text-fill: #744a1e; -fx-prompt-text-fill: #BDB89B; -fx-border-width: 2;">
+                  <TextField fx:id="txtSearchProducts" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="39.0" prefWidth="468.0" promptText="Search for products in category..." style="-fx-border-radius: 35; -fx-background-radius: 35; -fx-pref-height: 50; -fx-background-color: #FCF6DB; -fx-border-color: #CCAE8F; -fx-text-fill: #744a1e; -fx-prompt-text-fill: #BDB89B; -fx-border-width: 2;">
                      <font>
                         <Font name="Verdana Bold" size="12.0" />
                      </font>
@@ -88,11 +88,6 @@
                      </cursor>
                   </TextField>
                   <Button fx:id="btnCategoryAddProduct" alignment="CENTER" mnemonicParsing="false" onAction="#handleCategoryAddProduct" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-background-color: #AB7E4F;" text="Add product" textFill="#fcf6db">
-                     <font>
-                        <Font name="System Bold" size="13.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="btnCategoryDeleteProduct" alignment="CENTER" mnemonicParsing="false" onAction="#handleCategoryDeleteProduct" prefHeight="42.0" prefWidth="137.0" style="-fx-background-radius: 35; -fx-background-color: #AB7E4F;" text="Delete product" textFill="#fcf6db">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
