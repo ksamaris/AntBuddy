@@ -2,6 +2,7 @@ package UI;
 
 import Model.Movement;
 import Service.MovementService;
+import java.io.File;
 import java.time.format.DateTimeFormatter;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -13,6 +14,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 
@@ -57,7 +60,7 @@ public class MovementsController {
 
     @FXML
     private TextField txtSearchMovements;
-    
+
     private MovementService movementService;
 
     @FXML
@@ -68,7 +71,7 @@ public class MovementsController {
     @FXML
     void initialize() {
         movementService = new MovementService();
-        
+
         assert apMovementsBase != null : "fx:id=\"apMovementsBase\" was not injected: check your FXML file 'Movements.fxml'.";
         assert btnNewPurchase != null : "fx:id=\"btnNewPurchase\" was not injected: check your FXML file 'Movements.fxml'.";
         assert btnNewSale != null : "fx:id=\"btnNewSale\" was not injected: check your FXML file 'Movements.fxml'.";
@@ -96,6 +99,8 @@ public class MovementsController {
                 new PropertyValueFactory<>("movementType")
         );
 
+        colMovementType.setCellFactory(column -> new MovementTypeCell());
+
         colMovementOperation.setCellValueFactory(
                 new PropertyValueFactory<>("movementOperation")
         );
@@ -112,11 +117,11 @@ public class MovementsController {
                 new PropertyValueFactory<>("movementDate")
         );
 
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        DateTimeFormatter formatter
+                = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-        colMovementDate.setCellFactory(column ->
-                new TableCell<Movement, java.time.LocalDateTime>() {
+        colMovementDate.setCellFactory(column
+                -> new TableCell<Movement, java.time.LocalDateTime>() {
 
             @Override
             protected void updateItem(
@@ -133,15 +138,48 @@ public class MovementsController {
             }
         });
     }
-    
+
     private void loadMovements() {
 
-        ObservableList<Movement> movements =
-                FXCollections.observableArrayList(
+        ObservableList<Movement> movements
+                = FXCollections.observableArrayList(
                         movementService.getMovements()
                 );
 
         tblMovements.setItems(movements);
     }
-}
 
+    private class MovementTypeCell extends TableCell<Movement, String> {
+
+        @Override
+        protected void updateItem(String type, boolean empty) {
+            super.updateItem(type, empty);
+
+            if (empty || type == null) {
+                setGraphic(null);
+                setText(null);
+                return;
+            }
+
+            String file = switch (type) {
+                case "ENTRADA" ->
+                    "Purchase.png";
+                case "SALIDA" ->
+                    "Sale.png";
+                default ->
+                    "Tools.png";
+            };
+
+            ImageView image = new ImageView(
+                    new Image(new File("images/system/" + file).toURI().toString())
+            );
+
+            image.setFitWidth(60);
+            image.setFitHeight(60);
+            image.setPreserveRatio(true);
+
+            setGraphic(image);
+            setText(null);
+        }
+    }
+}
