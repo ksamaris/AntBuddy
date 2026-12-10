@@ -58,7 +58,7 @@ public class BaseMenuController {
     
     @FXML
     void handleDashboard(ActionEvent event) {
-
+        openFxml(btnDashboard, "/fxml/DashBoard.fxml");
     }
 
     @FXML
@@ -92,8 +92,8 @@ public class BaseMenuController {
         assert contentArea != null : "fx:id=\"contentArea\" was not injected: check your FXML file 'BaseMenu.fxml'.";
         assert lblLogo != null : "fx:id=\"lblLogo\" was not injected: check your FXML file 'BaseMenu.fxml'.";
 
-        menuButtons = List.of(btnInventario, btnCategorias, btnMovimientos);
-        openFxml(btnInventario, "/fxml/Inventory.fxml");
+        menuButtons = List.of(btnDashboard, btnInventario, btnCategorias, btnMovimientos);
+        openFxml(btnDashboard, "/fxml/DashBoard.fxml");
     }
     
     
