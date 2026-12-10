@@ -1,5 +1,6 @@
 package UI;
 
+import Model.Product;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -7,6 +8,7 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
 /**
@@ -43,6 +45,15 @@ public class DashboardController {
     private TableView<?> tblProductStockLow;
 
     @FXML
+    private TableColumn<Product, String> colProductName;
+
+    @FXML
+    private TableColumn<Product, Integer> colProductStock;
+
+    @FXML
+    private TableColumn<Product, Integer> colProductStockAlert;
+
+    @FXML
     void initialize() {
         assert bchSalesOverLastDays != null : "fx:id=\"bchSalesOverLastDays\" was not injected: check your FXML file 'DashBoard.fxml'.";
         assert lblInventoryStock != null : "fx:id=\"lblInventoryStock\" was not injected: check your FXML file 'DashBoard.fxml'.";
@@ -55,4 +66,3 @@ public class DashboardController {
     }
 
 }
-
