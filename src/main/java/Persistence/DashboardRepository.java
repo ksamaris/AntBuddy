@@ -1,12 +1,15 @@
 package Persistence;
 
+import Model.Product;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -129,9 +132,7 @@ public class DashboardRepository {
 
         String sql = "SELECT * FROM reportes.fn_movement_quantity_by_day()";
 
-        try (Connection conn = new ConnectionDB().establishConnection(); 
-                PreparedStatement ps = conn.prepareStatement(sql); 
-                ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 LocalDate date = rs.getDate("movement_day").toLocalDate();
@@ -145,5 +146,33 @@ public class DashboardRepository {
         }
 
         return movements;
+    }
+
+    public List<Product> getLowStockProducts() {
+        List<Product> products = new ArrayList<>();
+
+        String sql = "SELECT product_id, product_name, "
+                + "product_stock, product_stock_alert "
+                + "FROM reportes.v_low_stock";
+
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Product product = new Product();
+
+                product.setProductID(rs.getString("product_id"));
+                product.setProductName(rs.getString("product_name"));
+                product.setProductStock(rs.getInt("product_stock"));
+                product.setProductStockAlert(rs.getInt("product_stock_alert"));
+
+                products.add(product);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("ERROR retrieving low stock products: "
+                    + e.getMessage());
+        }
+
+        return products;
     }
 }
