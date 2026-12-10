@@ -20,6 +20,9 @@ import javafx.scene.Parent;
 public class BaseMenuController {
 
     @FXML
+    private Button btnDashboard;
+    
+    @FXML
     private Button btnCategorias;
 
     @FXML
@@ -52,6 +55,11 @@ public class BaseMenuController {
 
     private static final String STYLE_NORMAL =
             BASE_STYLE + "-fx-background-color: transparent; -fx-text-fill: #FCF6DB; -fx-font-weight: normal;";
+    
+    @FXML
+    void handleDashboard(ActionEvent event) {
+
+    }
 
     @FXML
     void handleCategorias(ActionEvent event) {
