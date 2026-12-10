@@ -2,6 +2,7 @@ package Service;
 
 import Model.Product;
 import Persistence.DashboardRepository;
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -26,5 +27,9 @@ public class DashboardService {
 
     public int getLowStockCount() {
         return dashboardRepository.getLowStockCount();
+    }
+
+    public BigDecimal getInventoryValue() {
+        return dashboardRepository.getInventoryValue();
     }
 }
