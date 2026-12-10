@@ -5,6 +5,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  *
@@ -58,9 +61,7 @@ public class DashboardRepository {
         String sql = "SELECT total_inventory_value "
                 + "FROM reportes.v_inventory_value";
 
-        try (Connection conn = new ConnectionDB().establishConnection(); 
-                PreparedStatement ps = conn.prepareStatement(sql); 
-                ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             if (rs.next()) {
                 return rs.getBigDecimal("total_inventory_value");
@@ -73,5 +74,32 @@ public class DashboardRepository {
         }
 
         return BigDecimal.ZERO;
+    }
+
+    public Map<LocalDate, BigDecimal> getSalesLast7Days() {
+
+        String sql = "SELECT * FROM reportes.fn_sales_last_7_days()";
+
+        Map<LocalDate, BigDecimal> sales = new LinkedHashMap<>();
+
+        try (Connection conn = new ConnectionDB().establishConnection(); 
+                PreparedStatement ps = conn.prepareStatement(sql); 
+                ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+
+                LocalDate date = rs.getDate("sale_day").toLocalDate();
+                BigDecimal total = rs.getBigDecimal("total_sales");
+
+                sales.put(date, total);
+            }
+
+        } catch (SQLException e) {
+            System.err.println(
+                    "ERROR retrieving sales from last 7 days: " + e.getMessage()
+            );
+        }
+
+        return sales;
     }
 }
