@@ -75,6 +75,10 @@ public class DashboardController {
 
         List<Product> lowStockProducts = dashboardService.getLowStockProducts();
         tblProductStockLow.setItems(FXCollections.observableArrayList(lowStockProducts));
+        
+        lblInventoryStock.setText(String.valueOf(dashboardService.getTotalStock()));
+        lblInventoryStockLow.setText(String.valueOf(dashboardService.getLowStockCount()));
+        lblInventoryValue.setText("$ "+String.valueOf(dashboardService.getInventoryValue()));
     }
 
 }
