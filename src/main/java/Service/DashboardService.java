@@ -1,0 +1,23 @@
+package Service;
+
+import Model.Product;
+import Persistence.DashboardRepository;
+import java.util.List;
+
+/**
+ *
+ * @author kevin
+ */
+public class DashboardService {
+
+    private final DashboardRepository dashboardRepository;
+
+    public DashboardService() {
+        this.dashboardRepository = new DashboardRepository();
+    }
+
+    public List<Product> getLowStockProducts() {
+        return dashboardRepository.getLowStockProducts();
+    }
+}
+
