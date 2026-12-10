@@ -1,5 +1,6 @@
 package Persistence;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -37,9 +38,7 @@ public class DashboardRepository {
                 + "FROM app.product "
                 + "WHERE product_stock <= product_stock_alert";
 
-        try (Connection conn = new ConnectionDB().establishConnection(); 
-                PreparedStatement ps = conn.prepareStatement(sql); 
-                ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             if (rs.next()) {
                 return rs.getInt(1);
@@ -52,5 +51,27 @@ public class DashboardRepository {
         }
 
         return 0;
+    }
+
+    public BigDecimal getInventoryValue() {
+
+        String sql = "SELECT total_inventory_value "
+                + "FROM reportes.v_inventory_value";
+
+        try (Connection conn = new ConnectionDB().establishConnection(); 
+                PreparedStatement ps = conn.prepareStatement(sql); 
+                ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getBigDecimal("total_inventory_value");
+            }
+
+        } catch (SQLException e) {
+            System.err.println(
+                    "ERROR retrieving inventory value: " + e.getMessage()
+            );
+        }
+
+        return BigDecimal.ZERO;
     }
 }
