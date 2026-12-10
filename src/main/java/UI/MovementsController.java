@@ -82,7 +82,7 @@ public class MovementsController {
         assert tblMovements != null : "fx:id=\"tblMovements\" was not injected: check your FXML file 'Movements.fxml'.";
         assert txtSearchMovements != null : "fx:id=\"txtSearchMovements\" was not injected: check your FXML file 'Movements.fxml'.";
 
-        
+        configureTableColumns();
         loadMovements();
     }
 
