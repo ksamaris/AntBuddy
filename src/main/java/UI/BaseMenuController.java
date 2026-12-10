@@ -73,7 +73,7 @@ public class BaseMenuController {
 
     @FXML
     void handleMovimientos(ActionEvent event) {
-        openSection(btnMovimientos, "Movimientos");
+        openFxml(btnMovimientos, "/fxml/Movements.fxml");
     }
 
     @FXML
