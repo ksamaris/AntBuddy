@@ -3,7 +3,9 @@ package Service;
 import Model.Product;
 import Persistence.DashboardRepository;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -31,5 +33,9 @@ public class DashboardService {
 
     public BigDecimal getInventoryValue() {
         return dashboardRepository.getInventoryValue();
+    }
+
+    public Map<LocalDate, BigDecimal> getSalesLast7Days() {
+        return dashboardRepository.getSalesLast7Days();
     }
 }
