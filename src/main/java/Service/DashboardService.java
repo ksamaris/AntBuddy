@@ -23,4 +23,8 @@ public class DashboardService {
     public int getTotalStock() {
         return dashboardRepository.getTotalStock();
     }
+
+    public int getLowStockCount() {
+        return dashboardRepository.getLowStockCount();
+    }
 }
