@@ -10,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -28,7 +29,7 @@ public class DashboardController {
     private URL location;
 
     @FXML
-    private BarChart<?, ?> bchSalesOverLastDays;
+    private BarChart<String, Number> bchSalesOverLastDays;
 
     @FXML
     private Label lblInventoryStock;
@@ -75,10 +76,23 @@ public class DashboardController {
 
         List<Product> lowStockProducts = dashboardService.getLowStockProducts();
         tblProductStockLow.setItems(FXCollections.observableArrayList(lowStockProducts));
-        
+
         lblInventoryStock.setText(String.valueOf(dashboardService.getTotalStock()));
         lblInventoryStockLow.setText(String.valueOf(dashboardService.getLowStockCount()));
-        lblInventoryValue.setText("$ "+String.valueOf(dashboardService.getInventoryValue()));
+        lblInventoryValue.setText("$ " + String.valueOf(dashboardService.getInventoryValue()));
+        
+        loadSalesChart();
     }
 
+    private void loadSalesChart() {
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+
+        dashboardService.getSalesLast7Days().forEach((date, total) -> {
+            series.getData().add(
+                    new XYChart.Data<>(date.toString(), total)
+            );
+        });
+
+        bchSalesOverLastDays.getData().setAll(series);
+    }
 }
