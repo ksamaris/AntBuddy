@@ -1,7 +1,10 @@
 package UI;
 
 import Model.Movement;
+import Service.MovementService;
 import java.time.format.DateTimeFormatter;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -50,10 +53,12 @@ public class MovementsController {
     private Pane pnMovementsTableBase;
 
     @FXML
-    private TableView<?> tblMovements;
+    private TableView<Movement> tblMovements;
 
     @FXML
     private TextField txtSearchMovements;
+    
+    private MovementService movementService;
 
     @FXML
     void handleFilter(ActionEvent event) {
@@ -62,6 +67,8 @@ public class MovementsController {
 
     @FXML
     void initialize() {
+        movementService = new MovementService();
+        
         assert apMovementsBase != null : "fx:id=\"apMovementsBase\" was not injected: check your FXML file 'Movements.fxml'.";
         assert btnNewPurchase != null : "fx:id=\"btnNewPurchase\" was not injected: check your FXML file 'Movements.fxml'.";
         assert btnNewSale != null : "fx:id=\"btnNewSale\" was not injected: check your FXML file 'Movements.fxml'.";
@@ -75,6 +82,8 @@ public class MovementsController {
         assert tblMovements != null : "fx:id=\"tblMovements\" was not injected: check your FXML file 'Movements.fxml'.";
         assert txtSearchMovements != null : "fx:id=\"txtSearchMovements\" was not injected: check your FXML file 'Movements.fxml'.";
 
+        
+        loadMovements();
     }
 
     private void configureTableColumns() {
@@ -123,6 +132,16 @@ public class MovementsController {
                 }
             }
         });
+    }
+    
+    private void loadMovements() {
+
+        ObservableList<Movement> movements =
+                FXCollections.observableArrayList(
+                        movementService.getMovements()
+                );
+
+        tblMovements.setItems(movements);
     }
 }
 
