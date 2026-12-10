@@ -82,9 +82,7 @@ public class DashboardRepository {
 
         Map<LocalDate, BigDecimal> sales = new LinkedHashMap<>();
 
-        try (Connection conn = new ConnectionDB().establishConnection(); 
-                PreparedStatement ps = conn.prepareStatement(sql); 
-                ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = new ConnectionDB().establishConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
 
@@ -101,5 +99,29 @@ public class DashboardRepository {
         }
 
         return sales;
+    }
+
+    public Map<String, BigDecimal> getSalesPaymentPercentage() {
+
+        Map<String, BigDecimal> paymentMethods = new LinkedHashMap<>();
+
+        String sql = "SELECT * FROM reportes.v_sales_payment_percentage";
+
+        try (Connection conn = new ConnectionDB().establishConnection(); 
+                PreparedStatement ps = conn.prepareStatement(sql); 
+                ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                paymentMethods.put(
+                        rs.getString("payment_method"),
+                        rs.getBigDecimal("sales_percentage")
+                );
+            }
+
+        } catch (SQLException e) {
+            System.err.println("ERROR: " + e.getMessage());
+        }
+
+        return paymentMethods;
     }
 }
