@@ -1,8 +1,11 @@
 package UI;
 
 import Model.Product;
+import Service.DashboardService;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
@@ -10,6 +13,7 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
  *
@@ -42,7 +46,9 @@ public class DashboardController {
     private PieChart pchPaymentMethods;
 
     @FXML
-    private TableView<?> tblProductStockLow;
+    private TableView<Product> tblProductStockLow;
+
+    private final DashboardService dashboardService = new DashboardService();
 
     @FXML
     private TableColumn<Product, String> colProductName;
@@ -62,7 +68,17 @@ public class DashboardController {
         assert lchMovements != null : "fx:id=\"lchMovements\" was not injected: check your FXML file 'DashBoard.fxml'.";
         assert pchPaymentMethods != null : "fx:id=\"pchPaymentMethods\" was not injected: check your FXML file 'DashBoard.fxml'.";
         assert tblProductStockLow != null : "fx:id=\"tblProductStockLow\" was not injected: check your FXML file 'DashBoard.fxml'.";
+        colProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
+        colProductStock.setCellValueFactory(new PropertyValueFactory<>("productStock"));
 
+        colProductStockAlert.setCellValueFactory(new PropertyValueFactory<>("productStockAlert"));
+
+        List<Product> lowStockProducts = dashboardService.getLowStockProducts();
+        tblProductStockLow.setItems(FXCollections.observableArrayList(lowStockProducts));
+        
+        lblInventoryStock.setText(String.valueOf(dashboardService.getTotalStock()));
+        lblInventoryStockLow.setText(String.valueOf(dashboardService.getLowStockCount()));
+        lblInventoryValue.setText("$ "+String.valueOf(dashboardService.getInventoryValue()));
     }
 
 }
