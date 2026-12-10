@@ -41,7 +41,7 @@ public class DashboardController {
     private Label lblInventoryValue;
 
     @FXML
-    private LineChart<?, ?> lchMovements;
+    private LineChart<String, Number> lchMovements;
 
     @FXML
     private PieChart pchPaymentMethods;
@@ -83,6 +83,7 @@ public class DashboardController {
 
         loadSalesChart();
         loadPaymentMethodsChart();
+        loadMovementsChart();
     }
 
     private void loadSalesChart() {
@@ -105,5 +106,17 @@ public class DashboardController {
                     new PieChart.Data(method, percentage.doubleValue())
             );
         });
+    }
+
+    private void loadMovementsChart() {
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+
+        dashboardService.getMovementQuantityByDay().forEach((date, quantity) -> {
+            series.getData().add(
+                    new XYChart.Data<>(date.toString(), quantity)
+            );
+        });
+
+        lchMovements.getData().setAll(series);
     }
 }
