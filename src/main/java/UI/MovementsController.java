@@ -1,11 +1,15 @@
 package UI;
 
+import Model.Movement;
+import java.time.format.DateTimeFormatter;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 
@@ -25,22 +29,22 @@ public class MovementsController {
     private Button btnNewSale;
 
     @FXML
-    private TableColumn<?, ?> colMovementCode;
+    private TableColumn<Movement, Long> colMovementCode;
 
     @FXML
-    private TableColumn<?, ?> colMovementDate;
+    private TableColumn<Movement, java.time.LocalDateTime> colMovementDate;
 
     @FXML
-    private TableColumn<?, ?> colMovementOperation;
+    private TableColumn<Movement, String> colMovementOperation;
 
     @FXML
-    private TableColumn<?, ?> colMovementProducts;
+    private TableColumn<Movement, Integer> colMovementProducts;
 
     @FXML
-    private TableColumn<?, ?> colMovementResponsible;
+    private TableColumn<Movement, String> colMovementResponsible;
 
     @FXML
-    private TableColumn<?, ?> colMovementType;
+    private TableColumn<Movement, String> colMovementType;
 
     @FXML
     private Pane pnMovementsTableBase;
@@ -73,5 +77,52 @@ public class MovementsController {
 
     }
 
+    private void configureTableColumns() {
+
+        colMovementCode.setCellValueFactory(
+                new PropertyValueFactory<>("movementCode")
+        );
+
+        colMovementType.setCellValueFactory(
+                new PropertyValueFactory<>("movementType")
+        );
+
+        colMovementOperation.setCellValueFactory(
+                new PropertyValueFactory<>("movementOperation")
+        );
+
+        colMovementProducts.setCellValueFactory(
+                new PropertyValueFactory<>("movementProducts")
+        );
+
+        colMovementResponsible.setCellValueFactory(
+                new PropertyValueFactory<>("movementResponsible")
+        );
+
+        colMovementDate.setCellValueFactory(
+                new PropertyValueFactory<>("movementDate")
+        );
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+        colMovementDate.setCellFactory(column ->
+                new TableCell<Movement, java.time.LocalDateTime>() {
+
+            @Override
+            protected void updateItem(
+                    java.time.LocalDateTime date,
+                    boolean empty) {
+
+                super.updateItem(date, empty);
+
+                if (empty || date == null) {
+                    setText(null);
+                } else {
+                    setText(date.format(formatter));
+                }
+            }
+        });
+    }
 }
 
