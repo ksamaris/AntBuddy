@@ -80,8 +80,9 @@ public class DashboardController {
         lblInventoryStock.setText(String.valueOf(dashboardService.getTotalStock()));
         lblInventoryStockLow.setText(String.valueOf(dashboardService.getLowStockCount()));
         lblInventoryValue.setText("$ " + String.valueOf(dashboardService.getInventoryValue()));
-        
+
         loadSalesChart();
+        loadPaymentMethodsChart();
     }
 
     private void loadSalesChart() {
@@ -94,5 +95,15 @@ public class DashboardController {
         });
 
         bchSalesOverLastDays.getData().setAll(series);
+    }
+
+    private void loadPaymentMethodsChart() {
+        pchPaymentMethods.getData().clear();
+
+        dashboardService.getSalesPaymentPercentage().forEach((method, percentage) -> {
+            pchPaymentMethods.getData().add(
+                    new PieChart.Data(method, percentage.doubleValue())
+            );
+        });
     }
 }
