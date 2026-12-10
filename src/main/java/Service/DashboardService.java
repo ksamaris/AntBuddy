@@ -42,4 +42,8 @@ public class DashboardService {
     public Map<String, BigDecimal> getSalesPaymentPercentage() {
         return dashboardRepository.getSalesPaymentPercentage();
     }
+
+    public Map<LocalDate, Long> getMovementQuantityByDay() {
+        return dashboardRepository.getMovementQuantityByDay();
+    }
 }
