@@ -2,13 +2,18 @@ package Service;
 
 import Model.Product;
 import Persistence.ProductRepository;
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
+import java.util.Set;
 
 /**
  *
  * @author kevin
  */
 public class ProductService {
+    
+    private final ImageService imageService = new ImageService();
     
     ProductRepository productrepository = new ProductRepository();
     
@@ -21,6 +26,10 @@ public class ProductService {
         return productrepository.getProducts();
     }
     
+    public List<Product> getProductsByCategoryId(String categoryID) {
+        return productrepository.getProductsByCategoryId(categoryID);
+    }
+    
     /**
      * Validates whether the product has been registered with all fields filled in correctly so that they can be saved.
      * 
@@ -28,36 +37,44 @@ public class ProductService {
      * @return  A message describing the result.
      */
     public String validateProduct(Product p){
-        if(p.getGTIN().trim().isEmpty() || p.getName().trim().isEmpty()){
+        if(p.getProductBarcode().trim().isEmpty() || p.getProductName().trim().isEmpty()){
             return "The GTIN and the product name are required";
         }
         
-        if(p.getPrice() <= 0){
+        if(p.getProductPriceSale()<= 0){
             return "The product's price must be greater than 0";
         }
         
-        if(p.getCategory().trim().isEmpty()){
+        if(p.getProductCategoryID().trim().isEmpty()){
             return "You must select a category";
         }
         
-        if(p.getStock()< 0 || p.getStockMin() < 0 ){
+        if(p.getProductStock()< 0 || p.getProductStockAlert()< 0 ){
             return "Stock levels cannot be negative";
         }
         
         return null;
     }
-    
-    public String saveProduct(Product p){
+
+    public String saveProduct(Product p, File image) {
         String error = validateProduct(p);
-        
+
         if (error != null) {
             return error;
         }
-        
-        if(productrepository.insertProduct(p)){
+
+        try {
+            if (image != null) {
+                p.setProductImageDirection(imageService.saveProductImage(image, p.getProductBarcode()));
+            }
+        } catch (IOException e) {
+            return "The image could not be saved";
+        }
+
+        if (productrepository.insertProduct(p)) {
             return "Product successfully saved";
         }
-        
+
         return "The product could not be saved";
     }
     
@@ -87,16 +104,29 @@ public class ProductService {
     * @param gtin the GTIN of the product to delete.
     * @return A message describing the result.
     */
-    public String deleteProduct(String gtin){
-        if(gtin == null || gtin.trim().isEmpty()){
-            return "The GTIN is required to delete a product";
+    public String deleteProduct(String productID){
+        if(productID == null || productID.trim().isEmpty()){
+            return "The ID is required to delete a product";
         }
     
-        if(productrepository.deleteProduct(gtin)){
+        if(productrepository.deleteProduct(productID)){
             return "Product successfully deleted";
         }
     
         return "The product could not be deleted";
+    }
+    
+    public String assignProductsToCategory(Set<String> productIDs, String categoryID) {
+
+        if (productIDs == null || productIDs.isEmpty()) {
+            return "You must select at least one product";
+        }
+
+        if (productrepository.assignProductsToCategory(productIDs, categoryID)) {
+            return "Products successfully assigned to category";
+        }
+
+        return "The products could not be assigned to category";
     }
 
     /**

@@ -6,8 +6,11 @@ package Model;
  */
 public class Category {
     
-    private String CodeCategory;
-    private String NameCategory;
+    private String CategoryID;
+    private String CategoryName;
+    private int CategoryStock; 
+    private String CategoryDescription;
+    private String CategoryImageDirection;
 
     /**
      * Default constructor.
@@ -15,28 +18,62 @@ public class Category {
     public Category() {
     }
 
-    public Category(String CodeCategory, String NameCategory) {
-        this.CodeCategory = CodeCategory;
-        this.NameCategory = NameCategory;
+    public Category(String CategoryID, String CategoryName, int CategoryStock, String CategoryDescription, String CategoryImageDirection) {
+        this.CategoryID = CategoryID;
+        this.CategoryName = CategoryName;
+        this.CategoryStock = CategoryStock;
+        this.CategoryDescription = CategoryDescription;
+        this.CategoryImageDirection = CategoryImageDirection;
     }
     
     // --- Getters and Setters --
 
-    public String getCodeCategory() {
-        return CodeCategory;
+    public String getCategoryID() {
+        return CategoryID;
     }
 
-    public void setCodeCategory(String CodeCategory) {
-        this.CodeCategory = CodeCategory;
+    public void setCategoryID(String CategoryID) {
+        this.CategoryID = CategoryID;
     }
 
-    public String getNameCategory() {
-        return NameCategory;
+    public String getCategoryName() {
+        return CategoryName;
     }
 
-    public void setNameCategory(String NameCategory) {
-        this.NameCategory = NameCategory;
+    public void setCategoryName(String CategoryName) {
+        this.CategoryName = CategoryName;
     }
+
+    public int getCategoryStock() {
+        return CategoryStock;
+    }
+
+    public void setCategoryStock(int CategoryStock) {
+        this.CategoryStock = CategoryStock;
+    }
+
+    public String getCategoryDescription() {
+        return CategoryDescription;
+    }
+
+    public void setCategoryDescription(String CategoryDescription) {
+        this.CategoryDescription = CategoryDescription;
+    }
+
+    public String getCategoryImageDirection() {
+        return CategoryImageDirection;
+    }
+
+    public void setCategoryImageDirection(String CategoryImageDirection) {
+        this.CategoryImageDirection = CategoryImageDirection;
+    }    
+
+    @Override
+    public String toString() {
+        return CategoryName;
+    }
+    
+    
     
     /**
     * Checks if the product's category code or category name contains the searched text.
@@ -45,7 +82,7 @@ public class Category {
     * @return true if the category matches the search.
     */
     public boolean matches(String text){
-        return CodeCategory.toLowerCase().contains(text)
-                || NameCategory.toLowerCase().contains(text);
+        return CategoryID.toLowerCase().contains(text)
+                || CategoryName.toLowerCase().contains(text);
     }
 }
